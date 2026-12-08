@@ -9,6 +9,10 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildLocalBusinessJsonLd, buildBreadcrumbJsonLd } from '@/lib/jsonld';
 import Link from 'next/link';
+import { getAllArtists } from '@/lib/content';
+import ArtistCard from '@/components/artists/ArtistCard';
+import InfoNotice from '@/components/ui/InfoNotice';
+import type { Locale } from '@/types';
 
 const STUDIO_IMAGES: Record<string, { src: string; alt: string }[]> = {
     cancun: [
@@ -52,6 +56,10 @@ export default async function LocationPage({ params }: Props) {
 
     const t = await getTranslations({ locale, namespace: 'locations' });
     const otherLocation = LOCATIONS.find((l) => l.slug !== slug)!;
+    const tArtists = await getTranslations({ locale, namespace: 'artists' });
+    const residentArtists = getAllArtists(locale as Locale).filter(
+        (a) => a.location === location.slug || a.location === 'both'
+    );
 
     const hours = [
         { key: 'weekdays', label: t('weekdays'), value: location.hours.weekdays },
@@ -158,6 +166,33 @@ export default async function LocationPage({ params }: Props) {
                                 </div>
                             ))}
                         </div>
+                    </div>
+                </section>
+            )}
+
+            {/* Resident artists */}
+            {residentArtists.length > 0 && (
+                <section className="py-20 px-6 border-t border-white/5">
+                    <div className="max-w-5xl mx-auto">
+                        <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-10 text-center">
+                            {t('artists_title')}
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5">
+                            {residentArtists.map((artist) => (
+                                <ArtistCard
+                                    key={artist.slug}
+                                    artist={artist}
+                                    locale={locale}
+                                    locationLabel={tArtists('resident_at', { location: location.name })}
+                                    viewWorkLabel={tArtists('view_work')}
+                                />
+                            ))}
+                        </div>
+                        <InfoNotice
+                            className="mt-10"
+                            title={tArtists('residency_title')}
+                            description={t('artists_note', { other: otherLocation.name })}
+                        />
                     </div>
                 </section>
             )}

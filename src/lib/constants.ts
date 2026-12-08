@@ -49,3 +49,14 @@ export const LOCATIONS: StudioLocation[] = [
         },
     },
 ];
+
+export type StudioSlug = StudioLocation['slug'];
+
+export function getLocationName(slug: StudioSlug | 'both'): string {
+    if (slug === 'both') return LOCATIONS.map((l) => l.name).join(' & ');
+    return LOCATIONS.find((l) => l.slug === slug)?.name ?? slug;
+}
+
+export function getOtherLocation(slug: StudioSlug): StudioLocation {
+    return LOCATIONS.find((l) => l.slug !== slug) ?? LOCATIONS[0];
+}

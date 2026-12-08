@@ -4,7 +4,7 @@ type WhatsAppContext =
     | 'general'
     | 'tattoo'
     | 'piercing'
-    | { artist: string };
+    | { artist: string; locationName?: string };
 
 type LocationSlug = 'playa-del-carmen' | 'cancun';
 
@@ -27,9 +27,14 @@ const MESSAGES: Record<string, Record<string, string>> = {
     },
 };
 
-function buildArtistMessage(name: string, locale: string): string {
-    return locale === 'en'
-        ? `Hi! I'd like to book an appointment with ${name}.`
+function buildArtistMessage(name: string, locale: string, locationName?: string): string {
+    if (locale === 'en') {
+        return locationName
+            ? `Hi! I'd like to book an appointment with ${name} at the ${locationName} studio.`
+            : `Hi! I'd like to book an appointment with ${name}.`;
+    }
+    return locationName
+        ? `Hola! Me gustaría agendar una cita con ${name} en el estudio de ${locationName}.`
         : `Hola! Me gustaría agendar una cita con ${name}.`;
 }
 
@@ -43,7 +48,7 @@ export function buildWhatsAppUrl(
 
     let message: string;
     if (typeof context === 'object' && 'artist' in context) {
-        message = buildArtistMessage(context.artist, locale);
+        message = buildArtistMessage(context.artist, locale, context.locationName);
     } else {
         message = msgs[context] ?? msgs.general;
     }

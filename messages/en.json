@@ -160,7 +160,9 @@
         "whatsapp_cta": "Book at This Studio",
         "other_location": "Also at",
         "visit_us": "Visit Us",
-        "gallery_title": "Explore Our Studio"
+        "gallery_title": "Explore Our Studio",
+        "artists_title": "Artists at This Studio",
+        "artists_note": "Looking for an artist from {other}? Book via WhatsApp before coming in: without an appointment we can only serve you with this studio's artists."
     },
     "contact": {
         "label": "Contact",
@@ -181,7 +183,13 @@
         "book_with": "Book with {name}",
         "back_to_artists": "Back to Artists",
         "no_artists": "Coming soon...",
-        "gallery_title": "Portfolio"
+        "gallery_title": "Portfolio",
+        "resident_at": "Based in {location}",
+        "residency_title": "Each artist has a home studio",
+        "residency_desc": "Our artists work permanently at a single studio. Getting tattooed by an artist at a different studio is possible, but only with a prior appointment via WhatsApp.",
+        "artist_residency_title": "Where to find {name}",
+        "artist_residency_desc": "{name} works at our {location} studio. If you'd rather get tattooed in {other}, book via WhatsApp first: without an appointment we can't arrange a session with {name} at another studio.",
+        "group_title": "{location} Studio"
     },
     "blog": {
         "label": "Blog",

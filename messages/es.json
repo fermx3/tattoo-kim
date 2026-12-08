@@ -160,7 +160,9 @@
         "whatsapp_cta": "Agendar en este Estudio",
         "other_location": "También en",
         "visit_us": "Visítanos",
-        "gallery_title": "Conoce Nuestro Estudio"
+        "gallery_title": "Conoce Nuestro Estudio",
+        "artists_title": "Artistas en este Estudio",
+        "artists_note": "¿Buscas a un artista de {other}? Agenda por WhatsApp antes de venir: sin cita previa solo podremos atenderte con los artistas de esta sucursal."
     },
     "contact": {
         "label": "Contacto",
@@ -181,7 +183,13 @@
         "book_with": "Agendar con {name}",
         "back_to_artists": "Volver a Artistas",
         "no_artists": "Próximamente...",
-        "gallery_title": "Portfolio"
+        "gallery_title": "Portfolio",
+        "resident_at": "Reside en {location}",
+        "residency_title": "Cada artista tiene su estudio",
+        "residency_desc": "Nuestros artistas trabajan de forma fija en una sola sucursal. Si quieres tatuarte con un artista en otra sucursal es posible, pero solo con cita previa por WhatsApp.",
+        "artist_residency_title": "Dónde encontrar a {name}",
+        "artist_residency_desc": "{name} trabaja en nuestro estudio de {location}. Si prefieres tatuarte en {other}, agenda primero por WhatsApp: sin cita previa no podremos atenderte con {name} en otra sucursal.",
+        "group_title": "Estudio {location}"
     },
     "blog": {
         "label": "Blog",
