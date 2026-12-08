@@ -8,9 +8,10 @@ import { getArtistBySlug, getAllArtists } from '@/lib/content';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildPersonJsonLd, buildBreadcrumbJsonLd } from '@/lib/jsonld';
-import { SITE_URL } from '@/lib/constants';
+import { SITE_URL, getLocationName, getOtherLocation } from '@/lib/constants';
 import JsonLd from '@/components/ui/JsonLd';
 import GalleryLightbox from '@/components/ui/GalleryLightbox';
+import InfoNotice from '@/components/ui/InfoNotice';
 import blurPlaceholders from '@/lib/blur-placeholders.json';
 import type { Locale } from '@/types';
 
@@ -43,19 +44,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-const LOCATION_NAMES: Record<string, Record<string, string>> = {
-    es: {
-        'playa-del-carmen': 'Playa del Carmen',
-        cancun: 'Cancún',
-        both: 'Playa del Carmen & Cancún',
-    },
-    en: {
-        'playa-del-carmen': 'Playa del Carmen',
-        cancun: 'Cancún',
-        both: 'Playa del Carmen & Cancún',
-    },
-};
-
 export default async function ArtistDetailPage({ params }: Props) {
     const { locale, slug } = await params;
     setRequestLocale(locale);
@@ -66,6 +54,8 @@ export default async function ArtistDetailPage({ params }: Props) {
     const t = await getTranslations({ locale, namespace: 'artists' });
 
     const whatsappLocation = artist.location === 'both' ? 'playa-del-carmen' : artist.location;
+    const locationName = getLocationName(artist.location);
+    const isResident = artist.location !== 'both';
 
     const jsonLdData = [
         buildPersonJsonLd(artist, locale),
@@ -99,7 +89,7 @@ export default async function ArtistDetailPage({ params }: Props) {
                         {/* Info */}
                         <div className="flex flex-col justify-center">
                             <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-4">
-                                {LOCATION_NAMES[locale]?.[artist.location] ?? artist.location}
+                                {isResident ? t('resident_at', { location: locationName }) : locationName}
                             </p>
 
                             <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-white leading-tight mb-2">
@@ -127,10 +117,22 @@ export default async function ArtistDetailPage({ params }: Props) {
                                 <MDXRemote source={artist.content} />
                             </div>
 
+                            {isResident && (
+                                <InfoNotice
+                                    className="mt-8"
+                                    title={t('artist_residency_title', { name: artist.name })}
+                                    description={t('artist_residency_desc', {
+                                        name: artist.name,
+                                        location: locationName,
+                                        other: getOtherLocation(whatsappLocation).name,
+                                    })}
+                                />
+                            )}
+
                             {/* WhatsApp CTA */}
                             <div className="mt-8">
                                 <a
-                                    href={buildWhatsAppUrl(whatsappLocation, { artist: artist.name }, locale)}
+                                    href={buildWhatsAppUrl(whatsappLocation, { artist: artist.name, locationName }, locale)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-block bg-[#14b8a6] text-[#121212] px-10 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"
