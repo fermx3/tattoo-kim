@@ -40,7 +40,6 @@ export default function FinalCTASection() {
                 </p>
 
                 <CTAButton
-                    location="playa-del-carmen"
                     context="general"
                     variant="primary"
                     size="lg"

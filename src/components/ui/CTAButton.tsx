@@ -1,10 +1,9 @@
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
-
-type LocationSlug = 'playa-del-carmen' | 'cancun';
-type WhatsAppContext = 'general' | 'tattoo' | 'piercing' | { artist: string };
+import { buildWhatsAppUrl, type WhatsAppContext } from '@/lib/whatsapp';
+import { PRIMARY_LOCATION_SLUG } from '@/lib/constants';
+import type { StudioSlug } from '@/types';
 
 interface CTAButtonProps {
-    location?: LocationSlug;
+    location?: StudioSlug;
     context?: WhatsAppContext;
     variant?: 'primary' | 'secondary';
     size?: 'sm' | 'md' | 'lg';
@@ -14,7 +13,7 @@ interface CTAButtonProps {
 }
 
 export default function CTAButton({
-    location = 'playa-del-carmen',
+    location = PRIMARY_LOCATION_SLUG,
     context = 'general',
     variant = 'primary',
     size = 'md',

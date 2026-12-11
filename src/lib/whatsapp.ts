@@ -1,12 +1,11 @@
 import { WHATSAPP_NUMBERS } from '@/lib/constants';
+import type { StudioSlug } from '@/types';
 
-type WhatsAppContext =
+export type WhatsAppContext =
     | 'general'
     | 'tattoo'
     | 'piercing'
     | { artist: string; locationName?: string };
-
-type LocationSlug = 'playa-del-carmen' | 'cancun';
 
 const MESSAGES: Record<string, Record<string, string>> = {
     es: {
@@ -39,7 +38,7 @@ function buildArtistMessage(name: string, locale: string, locationName?: string)
 }
 
 export function buildWhatsAppUrl(
-    location: LocationSlug,
+    location: StudioSlug,
     context: WhatsAppContext = 'general',
     locale: string = 'es'
 ): string {

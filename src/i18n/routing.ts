@@ -23,13 +23,11 @@ export const routing = defineRouting({
             es: '/artistas/[slug]',
             en: '/artists/[slug]',
         },
-        '/ubicaciones/playa-del-carmen': {
-            es: '/ubicaciones/playa-del-carmen',
-            en: '/locations/playa-del-carmen',
-        },
-        '/ubicaciones/cancun': {
-            es: '/ubicaciones/cancun',
-            en: '/locations/cancun',
+        // Una sola ruta para todas las sucursales: los slugs válidos salen de
+        // LOCATIONS vía generateStaticParams en ubicaciones/[slug]/page.tsx.
+        '/ubicaciones/[slug]': {
+            es: '/ubicaciones/[slug]',
+            en: '/locations/[slug]',
         },
         '/blog': '/blog',
         '/blog/[slug]': '/blog/[slug]',

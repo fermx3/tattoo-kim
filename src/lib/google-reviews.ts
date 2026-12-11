@@ -1,11 +1,13 @@
-import type { GoogleReviewData, GoogleLocationRating, CombinedGoogleRating } from '@/types';
+import { LOCATIONS } from '@/lib/constants';
+import type { GoogleReviewData, GoogleLocationRating, CombinedGoogleRating, StudioSlug } from '@/types';
 
-const PLACE_IDS: Record<string, string | undefined> = {
+// Al agregar una sucursal, TypeScript exige su entrada en estos dos mapas.
+const PLACE_IDS: Record<StudioSlug, string | undefined> = {
     'playa-del-carmen': process.env.GOOGLE_PLACE_ID_PDC,
     cancun: process.env.GOOGLE_PLACE_ID_CUN,
 };
 
-const GOOGLE_PROFILE_URLS: Record<string, string> = {
+const GOOGLE_PROFILE_URLS: Record<StudioSlug, string> = {
     'playa-del-carmen': 'https://maps.app.goo.gl/Jptg6VLaGabGqM7a8',
     cancun: 'https://maps.app.goo.gl/EpnExGCyz9RiJgBK9',
 };
@@ -165,7 +167,7 @@ function mapApiReview(review: PlacesApiReview): GoogleReviewData {
 }
 
 async function fetchLocationReviews(
-    location: 'playa-del-carmen' | 'cancun',
+    location: StudioSlug,
     locale: string = 'es',
 ): Promise<GoogleLocationRating | null> {
     const placeId = PLACE_IDS[location];
@@ -204,10 +206,9 @@ export async function fetchAllGoogleReviews(locale: string = 'es'): Promise<Goog
     const fallback = FALLBACK_DATA[locale] ?? FALLBACK_DATA.es;
 
     try {
-        const results = await Promise.all([
-            fetchLocationReviews('playa-del-carmen', locale),
-            fetchLocationReviews('cancun', locale),
-        ]);
+        const results = await Promise.all(
+            LOCATIONS.map((loc) => fetchLocationReviews(loc.slug, locale)),
+        );
 
         const valid = results.filter(
             (r): r is GoogleLocationRating => r !== null && r.reviews.length > 0,

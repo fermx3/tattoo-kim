@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { LOCATIONS, INSTAGRAM_URL } from '@/lib/constants';
+import { LOCATIONS, INSTAGRAM_URL, PRIMARY_LOCATION_SLUG, getLocation } from '@/lib/constants';
 
 interface FooterProps {
     locale: 'es' | 'en';
@@ -27,7 +27,7 @@ const content = {
 
 export default function Footer({ locale }: FooterProps) {
     const t = content[locale];
-    const pdcLocation = LOCATIONS[0];
+    const primaryLocation = getLocation(PRIMARY_LOCATION_SLUG);
 
     return (
         <footer className="bg-black py-24 px-8 border-t border-white/5">
@@ -63,7 +63,7 @@ export default function Footer({ locale }: FooterProps) {
                                 <span className="text-white font-medium inline-block w-28">
                                     {t.allWeek}
                                 </span>
-                                {pdcLocation.hours.weekdays}
+                                {primaryLocation.hours.weekdays}
                             </li>
                         </ul>
                     </div>
@@ -74,18 +74,14 @@ export default function Footer({ locale }: FooterProps) {
                             {t.location}
                         </h3>
                         <ul className="text-slate-500 font-light text-sm space-y-4">
-                            <li>
-                                <p className="text-white font-medium mb-1">Playa del Carmen</p>
-                                <a href="tel:529842809885" className="hover:text-[#14b8a6] transition-colors">
-                                    +52 984 280 9885
-                                </a>
-                            </li>
-                            <li>
-                                <p className="text-white font-medium mb-1">Cancún</p>
-                                <a href="tel:529841447501" className="hover:text-[#14b8a6] transition-colors">
-                                    +52 984 144 7501
-                                </a>
-                            </li>
+                            {LOCATIONS.map((location) => (
+                                <li key={location.slug}>
+                                    <p className="text-white font-medium mb-1">{location.name}</p>
+                                    <a href={`tel:${location.phone}`} className="hover:text-[#14b8a6] transition-colors">
+                                        {location.phoneDisplay}
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                     </div>
                 </div>

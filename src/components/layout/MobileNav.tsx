@@ -2,7 +2,10 @@
 
 import { useState, useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
+import type { ComponentProps } from 'react';
 import { Link } from '@/i18n/navigation';
+
+export type NavHref = ComponentProps<typeof Link>['href'];
 
 // Detecta la hidratación sin setState dentro de un efecto: en servidor el
 // snapshot es false, en cliente true. Necesario porque los portales requieren
@@ -12,7 +15,7 @@ const getSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 interface MobileNavProps {
-    links: { href: string; label: string }[];
+    links: { href: NavHref; label: string }[];
     locale: 'es' | 'en';
 }
 
@@ -111,11 +114,11 @@ export default function MobileNav({ links, locale }: MobileNavProps) {
                 <ul role="list" className="flex flex-col">
                     {links.map(({ href, label }, i) => (
                         <li
-                            key={href}
+                            key={label}
                             style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}
                         >
                             <Link
-                                href={href as '/'}
+                                href={href}
                                 onClick={() => {
                                     setOpen(false);
                                     // First link is always "Inicio/Home" — scroll to top

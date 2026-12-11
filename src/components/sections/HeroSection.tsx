@@ -62,7 +62,6 @@ export default function HeroSection({ googleRating, profileUrl }: HeroSectionPro
                     {/* CTAs */}
                     <div className="flex flex-col sm:flex-row gap-4 items-end">
                         <CTAButton
-                            location="playa-del-carmen"
                             context="general"
                             variant="primary"
                             size="lg"

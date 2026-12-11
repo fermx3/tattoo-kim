@@ -8,7 +8,7 @@ import { getPostBySlug, getAllPosts, getTranslation } from '@/lib/content';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/jsonld';
-import { SITE_URL } from '@/lib/constants';
+import { PRIMARY_LOCATION_SLUG, SITE_URL } from '@/lib/constants';
 import JsonLd from '@/components/ui/JsonLd';
 import blurPlaceholders from '@/lib/blur-placeholders.json';
 import type { Locale } from '@/types';
@@ -135,7 +135,7 @@ export default async function BlogPostPage({ params }: Props) {
                         {t('whatsapp_cta_desc')}
                     </p>
                     <a
-                        href={buildWhatsAppUrl('playa-del-carmen', 'general', locale)}
+                        href={buildWhatsAppUrl(PRIMARY_LOCATION_SLUG, 'general', locale)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block bg-[#14b8a6] text-[#121212] px-10 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"

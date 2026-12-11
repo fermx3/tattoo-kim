@@ -11,6 +11,7 @@ import matter from 'gray-matter';
 const contentDir = path.join(process.cwd(), 'content');
 
 const VALID_LOCALES = ['es', 'en'];
+// Mantener en sync con StudioSlug (src/types/index.ts) + 'both'.
 const VALID_LOCATIONS = ['playa-del-carmen', 'cancun', 'both'];
 
 const blogRequiredFields = {
