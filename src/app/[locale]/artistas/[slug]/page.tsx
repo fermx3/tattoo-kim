@@ -8,7 +8,13 @@ import { getArtistBySlug, getAllArtists } from '@/lib/content';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildPersonJsonLd, buildBreadcrumbJsonLd } from '@/lib/jsonld';
-import { SITE_URL, getLocationName, getOtherLocation } from '@/lib/constants';
+import {
+    SITE_URL,
+    formatLocationAlternatives,
+    getArtistWhatsAppLocation,
+    getLocationName,
+    getOtherLocations,
+} from '@/lib/constants';
 import JsonLd from '@/components/ui/JsonLd';
 import GalleryLightbox from '@/components/ui/GalleryLightbox';
 import InfoNotice from '@/components/ui/InfoNotice';
@@ -53,7 +59,7 @@ export default async function ArtistDetailPage({ params }: Props) {
 
     const t = await getTranslations({ locale, namespace: 'artists' });
 
-    const whatsappLocation = artist.location === 'both' ? 'playa-del-carmen' : artist.location;
+    const whatsappLocation = getArtistWhatsAppLocation(artist.location);
     const locationName = getLocationName(artist.location);
     const isResident = artist.location !== 'both';
 
@@ -124,7 +130,10 @@ export default async function ArtistDetailPage({ params }: Props) {
                                     description={t('artist_residency_desc', {
                                         name: artist.name,
                                         location: locationName,
-                                        other: getOtherLocation(whatsappLocation).name,
+                                        other: formatLocationAlternatives(
+                                            getOtherLocations(whatsappLocation).map((l) => l.name),
+                                            locale,
+                                        ),
                                     })}
                                 />
                             )}

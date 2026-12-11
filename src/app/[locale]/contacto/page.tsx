@@ -96,7 +96,7 @@ export default async function ContactPage({ params }: Props) {
                                 {/* WhatsApp CTA */}
                                 <a
                                     href={buildWhatsAppUrl(
-                                        location.slug as 'playa-del-carmen' | 'cancun',
+                                        location.slug,
                                         'general',
                                         locale
                                     )}

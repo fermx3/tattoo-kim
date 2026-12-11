@@ -59,7 +59,6 @@ export default function AboutSection({ googleScore }: AboutSectionProps) {
                         </div>
 
                         <CTAButton
-                            location="playa-del-carmen"
                             context="general"
                             variant="primary"
                             size="md"

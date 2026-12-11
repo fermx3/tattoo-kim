@@ -1,11 +1,7 @@
 import Image from 'next/image';
 import GoogleStars from '@/components/ui/GoogleStars';
+import { getLocationName } from '@/lib/constants';
 import type { GoogleReviewData } from '@/types';
-
-const LOCATION_LABELS: Record<string, string> = {
-    'playa-del-carmen': 'Playa del Carmen',
-    cancun: 'Cancún',
-};
 
 interface GoogleReviewCardProps {
     review: GoogleReviewData;
@@ -49,7 +45,7 @@ export default function GoogleReviewCard({ review }: GoogleReviewCardProps) {
                     </p>
                     {review.location && (
                         <p className="text-slate-500 text-[10px] uppercase tracking-wider">
-                            {LOCATION_LABELS[review.location] ?? review.location}
+                            {getLocationName(review.location)}
                         </p>
                     )}
                 </div>

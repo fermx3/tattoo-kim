@@ -44,10 +44,9 @@ export default function LocationsSection() {
             </div>
 
             {/* Location cards */}
-            <div className="grid md:grid-cols-2 gap-6">
-                {LOCATIONS.map((location) => {
+            <div className={`grid md:grid-cols-2 gap-6 ${LOCATIONS.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+                {LOCATIONS.map((location, index) => {
                     const whatsappUrl = buildWhatsAppUrl(location.slug, 'general', locale);
-                    const isPlaya = location.slug === 'playa-del-carmen';
 
                     return (
                         <div
@@ -59,7 +58,7 @@ export default function LocationsSection() {
 
                             {/* Location number */}
                             <p className="text-[#14b8a6]/30 font-black text-7xl absolute top-6 right-8 leading-none select-none">
-                                {isPlaya ? '01' : '02'}
+                                {String(index + 1).padStart(2, '0')}
                             </p>
 
                             {/* Name */}
@@ -83,7 +82,7 @@ export default function LocationsSection() {
                                         href={`tel:${location.phone}`}
                                         className="text-slate-300 text-sm font-light hover:text-[#14b8a6] transition-colors duration-200"
                                     >
-                                        {location.slug === 'cancun' ? '+52 984 144 7501' : '+52 984 280 9885'}
+                                        {location.phoneDisplay}
                                     </a>
                                 </div>
 

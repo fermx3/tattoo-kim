@@ -1,6 +1,14 @@
 export type Locale = 'es' | 'en';
 
-export type Location = 'playa-del-carmen' | 'cancun' | 'both';
+/**
+ * Slugs de las sucursales. Es la única unión que hay que extender al abrir una
+ * sucursal nueva: TypeScript marcará cada mapa `Record<StudioSlug, …>` que
+ * quede incompleto (WhatsApp, Place IDs de Google, etc.).
+ */
+export type StudioSlug = 'playa-del-carmen' | 'cancun';
+
+/** Sucursal de un artista: una concreta o `both` (trabaja en todas). */
+export type Location = StudioSlug | 'both';
 
 export interface BlogPost {
   title: string;
@@ -36,11 +44,11 @@ export interface GoogleReviewData {
   date: string;
   profileUrl?: string;
   photoUrl?: string;
-  location?: 'playa-del-carmen' | 'cancun';
+  location?: StudioSlug;
 }
 
 export interface GoogleLocationRating {
-  location: 'playa-del-carmen' | 'cancun';
+  location: StudioSlug;
   score: number;
   totalReviews: number;
   reviews: GoogleReviewData[];
@@ -54,10 +62,15 @@ export interface CombinedGoogleRating {
 }
 
 export interface StudioLocation {
-  slug: 'playa-del-carmen' | 'cancun';
+  slug: StudioSlug;
   name: string;
+  /** Abreviatura para badges (ej. "PDC", "CUN"). */
+  code: string;
   address: string;
+  /** Número en formato wa.me / tel: (solo dígitos, con lada de país). */
   phone: string;
+  /** Número formateado para mostrar (ej. "+52 984 280 9885"). */
+  phoneDisplay: string;
   mapUrl: string;
   hours: {
     weekdays: string;

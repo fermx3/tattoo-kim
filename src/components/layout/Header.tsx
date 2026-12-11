@@ -4,18 +4,23 @@ import HomeLink from '@/components/ui/HomeLink';
 import LanguageSwitcher from './LanguageSwitcher';
 import MobileNav from './MobileNav';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { PRIMARY_LOCATION_SLUG } from '@/lib/constants';
+import type { NavHref } from './MobileNav';
 
 interface HeaderProps {
     locale: 'es' | 'en';
 }
 
-const navLinks = [
-    { href: '/' as const, label: { es: 'Inicio', en: 'Home' } },
-    { href: '/artistas' as const, label: { es: 'Artistas', en: 'Artists' } },
-    { href: '/servicios/tatuajes' as const, label: { es: 'Tatuajes', en: 'Tattoos' } },
-    { href: '/servicios/piercings' as const, label: { es: 'Piercings', en: 'Piercings' } },
-    { href: '/ubicaciones/playa-del-carmen' as const, label: { es: 'Ubicaciones', en: 'Locations' } },
-    { href: '/blog' as const, label: { es: 'Blog', en: 'Blog' } },
+const navLinks: { href: NavHref; label: { es: string; en: string } }[] = [
+    { href: '/', label: { es: 'Inicio', en: 'Home' } },
+    { href: '/artistas', label: { es: 'Artistas', en: 'Artists' } },
+    { href: '/servicios/tatuajes', label: { es: 'Tatuajes', en: 'Tattoos' } },
+    { href: '/servicios/piercings', label: { es: 'Piercings', en: 'Piercings' } },
+    {
+        href: { pathname: '/ubicaciones/[slug]', params: { slug: PRIMARY_LOCATION_SLUG } },
+        label: { es: 'Ubicaciones', en: 'Locations' },
+    },
+    { href: '/blog', label: { es: 'Blog', en: 'Blog' } },
 ];
 
 const ctaLabel = { es: 'Agenda tu Cita', en: 'Book Appointment' };
@@ -51,10 +56,10 @@ export default function Header({ locale }: HeaderProps) {
                 {/* Desktop nav */}
                 <div className="hidden md:flex items-center gap-10">
                     {resolvedLinks.map(({ href, label }, i) => {
-                        if (i === 0) {
+                        if (i === 0 && typeof href === 'string') {
                             return (
                                 <HomeLink
-                                    key={href}
+                                    key={label}
                                     href={href}
                                     className="text-[10px] uppercase tracking-widest text-slate-400 hover:text-[#14b8a6] transition-colors font-black"
                                 >
@@ -64,7 +69,7 @@ export default function Header({ locale }: HeaderProps) {
                         }
                         return (
                             <Link
-                                key={href}
+                                key={label}
                                 href={href}
                                 className="text-[10px] uppercase tracking-widest text-slate-400 hover:text-[#14b8a6] transition-colors font-black"
                             >
@@ -78,7 +83,7 @@ export default function Header({ locale }: HeaderProps) {
                 <div className="flex items-center gap-6">
                     <LanguageSwitcher locale={locale} />
                     <a
-                        href={buildWhatsAppUrl('playa-del-carmen', 'general', locale)}
+                        href={buildWhatsAppUrl(PRIMARY_LOCATION_SLUG, 'general', locale)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden md:inline-block bg-[#134e4a] text-white px-6 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[#14b8a6] transition-all"

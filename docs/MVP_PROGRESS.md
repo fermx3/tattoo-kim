@@ -205,6 +205,18 @@
 
 ---
 
+## Nueva sucursal (tercera ubicación) 🏪
+
+> El refactor `refactor/locations-data-driven` deja las sucursales data-driven: agregar una se reduce a `StudioSlug` + `LOCATIONS` + los mapas que marque TypeScript. Requisitos del cliente: documento "Tattoo Kim — Requisitos para nueva sucursal" en Google Drive.
+
+- [x] Refactor de sucursales a N ubicaciones (PR del refactor)
+- [ ] Recibir del cliente datos, fotos, Place ID y decisiones de negocio
+- [ ] **Página índice `/ubicaciones` ↔ `/locations`**: hoy el menú "Ubicaciones" lleva directo a Playa del Carmen (`PRIMARY_LOCATION_SLUG`). Con 3 sucursales hace falta un índice con una tarjeta por sucursal (reusar `LocationsSection`), agregarlo a `routing.ts`, al sitemap y apuntar el header ahí
+- [ ] Alta de la sucursal: `StudioSlug`, `LOCATIONS`, `google-reviews.ts`, `VALID_LOCATIONS`, `STUDIO_IMAGES`, env `GOOGLE_PLACE_ID_*` en Vercel, `lighthouserc.json`
+- [ ] Revisar títulos SEO y `hero_subtitle` que mencionan "Playa del Carmen & Cancún"
+
+---
+
 ## Post-Launch (Deferred) 📋
 
 These are not part of MVP but documented for future reference:

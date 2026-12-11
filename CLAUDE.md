@@ -85,10 +85,8 @@ tattoo-kim/
 │   │   │   │   └── [slug]/
 │   │   │   │       └── page.tsx   # Individual artist
 │   │   │   ├── ubicaciones/
-│   │   │   │   ├── playa-del-carmen/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   └── cancun/
-│   │   │   │       └── page.tsx
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.tsx   # Una página por sucursal (LOCATIONS)
 │   │   │   ├── blog/
 │   │   │   │   ├── page.tsx       # Blog listing
 │   │   │   │   └── [slug]/

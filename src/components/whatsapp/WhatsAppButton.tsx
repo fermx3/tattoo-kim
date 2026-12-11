@@ -1,10 +1,9 @@
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
-
-type LocationSlug = 'playa-del-carmen' | 'cancun';
-type WhatsAppContext = 'general' | 'tattoo' | 'piercing' | { artist: string };
+import { buildWhatsAppUrl, type WhatsAppContext } from '@/lib/whatsapp';
+import { PRIMARY_LOCATION_SLUG } from '@/lib/constants';
+import type { StudioSlug } from '@/types';
 
 interface WhatsAppButtonProps {
-    location?: LocationSlug;
+    location?: StudioSlug;
     context?: WhatsAppContext;
     variant: 'floating' | 'inline';
     label?: string;
@@ -12,7 +11,7 @@ interface WhatsAppButtonProps {
 }
 
 export default function WhatsAppButton({
-    location = 'playa-del-carmen',
+    location = PRIMARY_LOCATION_SLUG,
     context = 'general',
     variant,
     label = 'WhatsApp',

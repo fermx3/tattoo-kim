@@ -61,7 +61,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                     <Header locale={locale as 'es' | 'en'} />
                     {children}
                     <Footer locale={locale as 'es' | 'en'} />
-                    <WhatsAppButton location="playa-del-carmen" variant="floating" locale={locale} />
+                    <WhatsAppButton variant="floating" locale={locale} />
                 </NextIntlClientProvider>
                 <Script
                     src="https://www.googletagmanager.com/gtag/js?id=AW-18008991723"
