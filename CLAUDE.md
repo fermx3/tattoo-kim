@@ -352,7 +352,7 @@ WhatsApp is the **only** lead capture mechanism. No forms, no email capture, no 
    - Piercing appointment (from piercing service page).
    - Artist-specific (from artist pages).
 3. **Phone numbers** per location stored in `src/lib/constants.ts`.
-4. **WhatsApp floating button:** Visible on all pages (bottom-right corner), fixed position. On a location page it links straight to that location's number; everywhere else it opens a location picker (`WhatsAppLocationPicker`, native `<details>`, zero JS).
+4. **WhatsApp floating button:** Visible on all pages (bottom-right corner), fixed position. On a location page it links straight to that location's number; everywhere else it opens a location picker (`WhatsAppLocationPicker`, native `<details>`). The only JS is `PickerDismiss`, mounted once in the locale layout: it closes any open picker on an outside click, on choosing an option, or with Escape. Pickers inside an `overflow-hidden` section must open away from the clipped edge (e.g. `menuPlacement="top-center"` in `FinalCTASection`).
 5. **Generic CTAs never assume a location:** any WhatsApp button that is not tied to a location (header, hero, service pages, blog) uses the picker. Only buttons inside a location context link directly.
 6. **CTA buttons** throughout the site: hero section, service pages, artist pages, blog post footers, contact page.
 7. **Tracking (optional, deferred):** UTM parameters in WhatsApp pre-filled text to understand traffic source.

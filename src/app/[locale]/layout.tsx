@@ -6,6 +6,7 @@ import { routing } from '@/i18n/routing';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/whatsapp/WhatsAppButton';
+import PickerDismiss from '@/components/whatsapp/PickerDismiss';
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
@@ -62,6 +63,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                     {children}
                     <Footer locale={locale as 'es' | 'en'} />
                     <WhatsAppButton variant="floating" locale={locale} />
+                    <PickerDismiss />
                 </NextIntlClientProvider>
                 <Script
                     src="https://www.googletagmanager.com/gtag/js?id=AW-18008991723"

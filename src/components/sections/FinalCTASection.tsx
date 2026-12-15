@@ -45,7 +45,7 @@ export default function FinalCTASection() {
                     size="lg"
                     label={t('final_cta_button')}
                     locale={locale}
-                    menuPlacement="bottom-center"
+                    menuPlacement="top-center"
                 />
             </div>
         </section>
