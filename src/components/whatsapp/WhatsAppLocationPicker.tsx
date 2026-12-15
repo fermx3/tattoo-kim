@@ -38,7 +38,8 @@ interface WhatsAppLocationPickerProps {
 /**
  * Botón de WhatsApp que pregunta la sucursal antes de abrir el chat. Usa
  * <details>/<summary> nativos: cero JavaScript, accesible con teclado.
- * Cada opción conserva el mensaje prellenado del contexto.
+ * Cada opción conserva el mensaje prellenado del contexto. El cierre al hacer
+ * clic fuera o con Escape lo añade `PickerDismiss`, montado en el layout.
  */
 export default function WhatsAppLocationPicker({
     children,
@@ -53,7 +54,7 @@ export default function WhatsAppLocationPicker({
     const prompt = locale === 'en' ? PROMPT.en : PROMPT.es;
 
     return (
-        <details id={id} className={`group ${className}`}>
+        <details id={id} data-picker className={`group ${className}`}>
             <summary
                 aria-label={ariaLabel}
                 className={`list-none cursor-pointer [&::-webkit-details-marker]:hidden ${triggerClassName}`}
