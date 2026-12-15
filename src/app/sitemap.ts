@@ -27,11 +27,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${SITE_URL}/en/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     ];
 
-    // Location pages
-    const locationPages: MetadataRoute.Sitemap = LOCATIONS.flatMap((loc) => [
-        { url: `${SITE_URL}/es/ubicaciones/${loc.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
-        { url: `${SITE_URL}/en/locations/${loc.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
-    ]);
+    // Location pages (índice + una por sucursal)
+    const locationPages: MetadataRoute.Sitemap = [
+        { url: `${SITE_URL}/es/ubicaciones`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+        { url: `${SITE_URL}/en/locations`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+        ...LOCATIONS.flatMap((loc) => [
+            { url: `${SITE_URL}/es/ubicaciones/${loc.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
+            { url: `${SITE_URL}/en/locations/${loc.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
+        ]),
+    ];
 
     // Blog posts
     const esPosts = getAllPosts('es');

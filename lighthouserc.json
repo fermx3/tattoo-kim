@@ -6,7 +6,8 @@
       "startServerReadyTimeout": 60000,
       "url": [
         "http://localhost:3000/es",
-        "http://localhost:3000/es/ubicaciones/cancun"
+        "http://localhost:3000/es/ubicaciones/cancun",
+        "http://localhost:3000/es/ubicaciones/5ta-avenida"
       ],
       "numberOfRuns": 3
     },

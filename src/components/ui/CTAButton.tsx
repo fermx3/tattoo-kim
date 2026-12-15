@@ -1,8 +1,9 @@
+import WhatsAppLocationPicker, { type PickerPlacement } from '@/components/whatsapp/WhatsAppLocationPicker';
 import { buildWhatsAppUrl, type WhatsAppContext } from '@/lib/whatsapp';
-import { PRIMARY_LOCATION_SLUG } from '@/lib/constants';
 import type { StudioSlug } from '@/types';
 
 interface CTAButtonProps {
+    /** Sucursal destino. Sin ella, el botón pregunta la sucursal. */
     location?: StudioSlug;
     context?: WhatsAppContext;
     variant?: 'primary' | 'secondary';
@@ -10,19 +11,20 @@ interface CTAButtonProps {
     label: string;
     className?: string;
     locale?: string;
+    /** Hacia dónde abre el selector de sucursal (solo sin `location`). */
+    menuPlacement?: PickerPlacement;
 }
 
 export default function CTAButton({
-    location = PRIMARY_LOCATION_SLUG,
+    location,
     context = 'general',
     variant = 'primary',
     size = 'md',
     label,
     className = '',
     locale = 'es',
+    menuPlacement = 'bottom-start',
 }: CTAButtonProps) {
-    const url = buildWhatsAppUrl(location, context, locale);
-
     const sizeClasses = {
         sm: 'px-6 py-3 text-xs',
         md: 'px-10 py-4 text-xs',
@@ -36,12 +38,28 @@ export default function CTAButton({
             'bg-transparent text-white border-b-2 border-[#14b8a6] hover:text-[#14b8a6] rounded-none px-0 py-1',
     };
 
+    const buttonClasses = `inline-block font-black uppercase tracking-widest transition-all ${sizeClasses[size]} ${variantClasses[variant]}`;
+
+    if (!location) {
+        return (
+            <WhatsAppLocationPicker
+                className={`relative inline-block ${className}`}
+                triggerClassName={buttonClasses}
+                context={context}
+                locale={locale}
+                placement={menuPlacement}
+            >
+                {label}
+            </WhatsAppLocationPicker>
+        );
+    }
+
     return (
         <a
-            href={url}
+            href={buildWhatsAppUrl(location, context, locale)}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-block font-black uppercase tracking-widest transition-all ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
+            className={`${buttonClasses} ${className}`}
         >
             {label}
         </a>

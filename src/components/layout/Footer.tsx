@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { LOCATIONS, INSTAGRAM_URL, PRIMARY_LOCATION_SLUG, getLocation } from '@/lib/constants';
+import { LOCATIONS, INSTAGRAM_URL } from '@/lib/constants';
 
 interface FooterProps {
     locale: 'es' | 'en';
@@ -27,7 +27,6 @@ const content = {
 
 export default function Footer({ locale }: FooterProps) {
     const t = content[locale];
-    const primaryLocation = getLocation(PRIMARY_LOCATION_SLUG);
 
     return (
         <footer className="bg-black py-24 px-8 border-t border-white/5">
@@ -58,13 +57,14 @@ export default function Footer({ locale }: FooterProps) {
                         <h3 className="text-white font-black mb-6 uppercase tracking-[0.2em] text-[10px]">
                             {t.schedule}
                         </h3>
-                        <ul className="text-slate-500 font-light text-sm space-y-3">
-                            <li>
-                                <span className="text-white font-medium inline-block w-28">
-                                    {t.allWeek}
-                                </span>
-                                {primaryLocation.hours.weekdays}
-                            </li>
+                        <ul className="text-slate-500 font-light text-sm space-y-4">
+                            {/* Hoy todas abren igual de lunes a domingo; si alguna cambia por día, desglosar aquí. */}
+                            {LOCATIONS.map((location) => (
+                                <li key={location.slug}>
+                                    <p className="text-white font-medium mb-1">{location.name}</p>
+                                    {t.allWeek} {location.hours.weekdays}
+                                </li>
+                            ))}
                         </ul>
                     </div>
 

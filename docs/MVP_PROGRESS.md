@@ -210,10 +210,13 @@
 > El refactor `refactor/locations-data-driven` deja las sucursales data-driven: agregar una se reduce a `StudioSlug` + `LOCATIONS` + los mapas que marque TypeScript. Requisitos del cliente: documento "Tattoo Kim — Requisitos para nueva sucursal" en Google Drive.
 
 - [x] Refactor de sucursales a N ubicaciones (PR del refactor)
-- [ ] Recibir del cliente datos, fotos, Place ID y decisiones de negocio
-- [ ] **Página índice `/ubicaciones` ↔ `/locations`**: hoy el menú "Ubicaciones" lleva directo a Playa del Carmen (`PRIMARY_LOCATION_SLUG`). Con 3 sucursales hace falta un índice con una tarjeta por sucursal (reusar `LocationsSection`), agregarlo a `routing.ts`, al sitemap y apuntar el header ahí
-- [ ] Alta de la sucursal: `StudioSlug`, `LOCATIONS`, `google-reviews.ts`, `VALID_LOCATIONS`, `STUDIO_IMAGES`, env `GOOGLE_PLACE_ID_*` en Vercel, `lighthouserc.json`
-- [ ] Revisar títulos SEO y `hero_subtitle` que mencionan "Playa del Carmen & Cancún"
+- [x] Recibir del cliente datos, fotos y decisiones de negocio (respuestas confirmadas 2026-12-14)
+- [x] **Página índice `/ubicaciones` ↔ `/locations`**: hoy el menú "Ubicaciones" lleva directo a Playa del Carmen (`PRIMARY_LOCATION_SLUG`). Con 3 sucursales hace falta un índice con una tarjeta por sucursal (reusar `LocationsSection`), agregarlo a `routing.ts`, al sitemap y apuntar el header ahí
+- [x] Alta de la sucursal 5ta Avenida: `StudioSlug`, `LOCATIONS`, `google-reviews.ts`, `VALID_LOCATIONS`, `STUDIO_IMAGES`, `lighthouserc.json`
+- [x] Selector de sucursal en todos los CTAs genéricos de WhatsApp (sin JS, `<details>`)
+- [x] Artistas solo con cita en todas las sucursales (`ARTISTS_BY_APPOINTMENT_ONLY`, temporal)
+- [ ] Obtener el Place ID de la 5ta Avenida y configurar `GOOGLE_PLACE_ID_5TA` en Vercel
+- [x] Títulos SEO y `hero_subtitle`: el cliente decidió dejarlos con "Playa del Carmen & Cancún"
 
 ---
 

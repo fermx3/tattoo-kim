@@ -4,7 +4,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import PageHero from '@/components/ui/PageHero';
 import JsonLd from '@/components/ui/JsonLd';
-import { LOCATIONS, SITE_URL, formatLocationAlternatives, getOtherLocations } from '@/lib/constants';
+import {
+    ARTISTS_BY_APPOINTMENT_ONLY,
+    LOCATIONS,
+    SITE_URL,
+    formatLocationAlternatives,
+    getOtherLocations,
+} from '@/lib/constants';
+import WhatsAppButton from '@/components/whatsapp/WhatsAppButton';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildLocalBusinessJsonLd, buildBreadcrumbJsonLd } from '@/lib/jsonld';
@@ -14,14 +21,22 @@ import ArtistCard from '@/components/artists/ArtistCard';
 import InfoNotice from '@/components/ui/InfoNotice';
 import type { Locale, StudioSlug } from '@/types';
 
-const STUDIO_IMAGES: Partial<Record<StudioSlug, { src: string; alt: string }[]>> = {
+const STUDIO_IMAGES: Partial<Record<StudioSlug, { src: string; alt: Record<Locale, string> }[]>> = {
+    '5ta-avenida': [
+        { src: '/images/studio/5ta-avenida-entrada.webp', alt: { es: 'Entrada de Tattoo Kim 5ta Avenida', en: 'Entrance to Tattoo Kim 5ta Avenida' } },
+        { src: '/images/studio/5ta-avenida-fachada.webp', alt: { es: 'Fachada de Tattoo Kim sobre la 5ta Avenida', en: 'Tattoo Kim storefront on 5ta Avenida' } },
+        { src: '/images/studio/5ta-avenida-interior-1.webp', alt: { es: 'Interior del estudio Tattoo Kim 5ta Avenida', en: 'Inside the Tattoo Kim 5ta Avenida studio' } },
+        { src: '/images/studio/5ta-avenida-interior-2.webp', alt: { es: 'Área de trabajo de Tattoo Kim 5ta Avenida', en: 'Work area at Tattoo Kim 5ta Avenida' } },
+        { src: '/images/studio/5ta-avenida-interior-3.webp', alt: { es: 'Camillas de tatuaje en Tattoo Kim 5ta Avenida', en: 'Tattoo beds at Tattoo Kim 5ta Avenida' } },
+        { src: '/images/studio/5ta-avenida-recepcion.webp', alt: { es: 'Recepción de Tattoo Kim 5ta Avenida', en: 'Reception at Tattoo Kim 5ta Avenida' } },
+    ],
     cancun: [
-        { src: '/images/studio/cancun-exterior-2.webp', alt: 'Fachada Tattoo Kim Cancún' },
-        { src: '/images/studio/cancun-interior-lounge.webp', alt: 'Sala de espera Tattoo Kim Cancún' },
-        { src: '/images/studio/cancun-interior-piercing.webp', alt: 'Zona de piercing Tattoo Kim Cancún' },
-        { src: '/images/studio/cancun-exterior-3.webp', alt: 'Entrada Tattoo Kim Cancún' },
-        { src: '/images/studio/cancun-interior-recepcion.webp', alt: 'Recepción Tattoo Kim Cancún' },
-        { src: '/images/studio/cancun-interior-piercing-2.webp', alt: 'Área de piercing Tattoo Kim Cancún' },
+        { src: '/images/studio/cancun-exterior-2.webp', alt: { es: 'Fachada Tattoo Kim Cancún', en: 'Tattoo Kim Cancún storefront' } },
+        { src: '/images/studio/cancun-interior-lounge.webp', alt: { es: 'Sala de espera Tattoo Kim Cancún', en: 'Tattoo Kim Cancún waiting room' } },
+        { src: '/images/studio/cancun-interior-piercing.webp', alt: { es: 'Zona de piercing Tattoo Kim Cancún', en: 'Tattoo Kim Cancún piercing area' } },
+        { src: '/images/studio/cancun-exterior-3.webp', alt: { es: 'Entrada Tattoo Kim Cancún', en: 'Tattoo Kim Cancún entrance' } },
+        { src: '/images/studio/cancun-interior-recepcion.webp', alt: { es: 'Recepción Tattoo Kim Cancún', en: 'Tattoo Kim Cancún reception' } },
+        { src: '/images/studio/cancun-interior-piercing-2.webp', alt: { es: 'Área de piercing Tattoo Kim Cancún', en: 'Tattoo Kim Cancún piercing room' } },
     ],
 };
 
@@ -58,9 +73,10 @@ export default async function LocationPage({ params }: Props) {
     const otherLocations = getOtherLocations(location.slug);
     const studioImages = STUDIO_IMAGES[location.slug] ?? [];
     const tArtists = await getTranslations({ locale, namespace: 'artists' });
-    const residentArtists = getAllArtists(locale as Locale).filter(
-        (a) => a.location === location.slug || a.location === 'both'
-    );
+    const allArtists = getAllArtists(locale as Locale);
+    const residentArtists = ARTISTS_BY_APPOINTMENT_ONLY
+        ? allArtists
+        : allArtists.filter((a) => a.location === location.slug || a.location === 'both');
 
     const hours = [
         { key: 'weekdays', label: t('weekdays'), value: location.hours.weekdays },
@@ -77,6 +93,10 @@ export default async function LocationPage({ params }: Props) {
         buildLocalBusinessJsonLd(location, locale),
         buildBreadcrumbJsonLd([
             { name: 'Tattoo Kim', url: `${SITE_URL}/${locale}` },
+            {
+                name: locale === 'es' ? 'Ubicaciones' : 'Locations',
+                url: `${SITE_URL}/${locale}/${locale === 'es' ? 'ubicaciones' : 'locations'}`,
+            },
             { name: location.name, url: `${SITE_URL}/${locale}/${locale === 'es' ? 'ubicaciones' : 'locations'}/${slug}` },
         ]),
     ];
@@ -84,6 +104,8 @@ export default async function LocationPage({ params }: Props) {
     return (
         <main className="min-h-screen bg-[#121212]">
             <JsonLd data={jsonLdData} />
+            {/* En la página de una sucursal, el WhatsApp flotante va directo a ella */}
+            <WhatsAppButton variant="floating" location={location.slug} locale={locale} />
             {/* Hero */}
             <PageHero
                 label={t('label')}
@@ -159,7 +181,7 @@ export default async function LocationPage({ params }: Props) {
                                 <div key={img.src} className="relative aspect-[4/3] overflow-hidden group">
                                     <Image
                                         src={img.src}
-                                        alt={img.alt}
+                                        alt={img.alt[locale === 'en' ? 'en' : 'es']}
                                         fill
                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -184,17 +206,25 @@ export default async function LocationPage({ params }: Props) {
                                     key={artist.slug}
                                     artist={artist}
                                     locale={locale}
-                                    locationLabel={tArtists('resident_at', { location: location.name })}
+                                    locationLabel={
+                                        ARTISTS_BY_APPOINTMENT_ONLY
+                                            ? tArtists('by_appointment')
+                                            : tArtists('resident_at', { location: location.name })
+                                    }
                                     viewWorkLabel={tArtists('view_work')}
                                 />
                             ))}
                         </div>
                         <InfoNotice
                             className="mt-10"
-                            title={tArtists('residency_title')}
-                            description={t('artists_note', {
-                                other: formatLocationAlternatives(otherLocations.map((l) => l.name), locale),
-                            })}
+                            title={tArtists(ARTISTS_BY_APPOINTMENT_ONLY ? 'appointment_title' : 'residency_title')}
+                            description={
+                                ARTISTS_BY_APPOINTMENT_ONLY
+                                    ? t('artists_appointment_note')
+                                    : t('artists_note', {
+                                        other: formatLocationAlternatives(otherLocations.map((l) => l.name), locale),
+                                    })
+                            }
                         />
                     </div>
                 </section>

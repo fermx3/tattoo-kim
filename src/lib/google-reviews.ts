@@ -3,11 +3,13 @@ import type { GoogleReviewData, GoogleLocationRating, CombinedGoogleRating, Stud
 
 // Al agregar una sucursal, TypeScript exige su entrada en estos dos mapas.
 const PLACE_IDS: Record<StudioSlug, string | undefined> = {
+    '5ta-avenida': process.env.GOOGLE_PLACE_ID_5TA,
     'playa-del-carmen': process.env.GOOGLE_PLACE_ID_PDC,
     cancun: process.env.GOOGLE_PLACE_ID_CUN,
 };
 
 const GOOGLE_PROFILE_URLS: Record<StudioSlug, string> = {
+    '5ta-avenida': 'https://maps.app.goo.gl/LSvTqZ1tw3W734Hq9',
     'playa-del-carmen': 'https://maps.app.goo.gl/Jptg6VLaGabGqM7a8',
     cancun: 'https://maps.app.goo.gl/EpnExGCyz9RiJgBK9',
 };

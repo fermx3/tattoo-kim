@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Tattoo Kim** is a bilingual (ES/EN) tattoo & piercing studio website for two locations in Mexico (Playa del Carmen and Cancún). Built with Next.js App Router, MDX-only content, dark minimal aesthetic, and WhatsApp-first lead capture. Deployed on Vercel.
+**Tattoo Kim** is a bilingual (ES/EN) tattoo & piercing studio website for three locations in Mexico (5ta Avenida and Playa del Carmen, both in Playa del Carmen, plus Cancún). Built with Next.js App Router, MDX-only content, dark minimal aesthetic, and WhatsApp-first lead capture. Deployed on Vercel.
 
 ---
 
@@ -352,9 +352,10 @@ WhatsApp is the **only** lead capture mechanism. No forms, no email capture, no 
    - Piercing appointment (from piercing service page).
    - Artist-specific (from artist pages).
 3. **Phone numbers** per location stored in `src/lib/constants.ts`.
-4. **WhatsApp floating button:** Visible on all pages (bottom-right corner), fixed position. Links to the location closest to the current page context (e.g., Cancún location page → Cancún WhatsApp number).
-5. **CTA buttons** throughout the site: hero section, service pages, artist pages, blog post footers, contact page.
-6. **Tracking (optional, deferred):** UTM parameters in WhatsApp pre-filled text to understand traffic source.
+4. **WhatsApp floating button:** Visible on all pages (bottom-right corner), fixed position. On a location page it links straight to that location's number; everywhere else it opens a location picker (`WhatsAppLocationPicker`, native `<details>`, zero JS).
+5. **Generic CTAs never assume a location:** any WhatsApp button that is not tied to a location (header, hero, service pages, blog) uses the picker. Only buttons inside a location context link directly.
+6. **CTA buttons** throughout the site: hero section, service pages, artist pages, blog post footers, contact page.
+7. **Tracking (optional, deferred):** UTM parameters in WhatsApp pre-filled text to understand traffic source.
 
 ---
 
@@ -424,7 +425,7 @@ These deviate from the "pure SSG, no backend" rule above. They are **deliberate,
 - The endpoint is authenticated with `CRON_SECRET` (Bearer token) and returns 401 otherwise.
 - Pages never call Google at request time. Fetches are tagged (`google-reviews-{locale}`) with a 30-day `revalidate`; the cron warms and invalidates that cache via `revalidateTag`.
 - `src/lib/google-reviews.ts` degrades to `FALLBACK_DATA` when the API key or the network is unavailable, so builds and renders never fail on it.
-- Every credential comes from `process.env` (`GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID_PDC`, `GOOGLE_PLACE_ID_CUN`, `CRON_SECRET`). Nothing hardcoded, nothing committed.
+- Every credential comes from `process.env` (`GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID_5TA`, `GOOGLE_PLACE_ID_PDC`, `GOOGLE_PLACE_ID_CUN`, `CRON_SECRET`). Nothing hardcoded, nothing committed.
 - All other pages remain statically generated. This exception does not license SSR anywhere else.
 
 ---

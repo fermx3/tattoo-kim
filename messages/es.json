@@ -49,7 +49,8 @@
         "final_cta_button": "Iniciar Conversación",
         "portfolio_label": "Nuestro Trabajo",
         "portfolio_title": "Portfolio de Tatuajes",
-        "portfolio_view_artists": "Ver todos los artistas"
+        "portfolio_view_artists": "Ver todos los artistas",
+        "locations_view": "Ver sucursal"
     },
     "common": {
         "whatsapp_cta": "Agenda tu Cita",
@@ -162,7 +163,10 @@
         "visit_us": "Visítanos",
         "gallery_title": "Conoce Nuestro Estudio",
         "artists_title": "Artistas en este Estudio",
-        "artists_note": "¿Buscas a un artista de {other}? Agenda por WhatsApp antes de venir: sin cita previa solo podremos atenderte con los artistas de esta sucursal."
+        "artists_note": "¿Buscas a un artista de {other}? Agenda por WhatsApp antes de venir: sin cita previa solo podremos atenderte con los artistas de esta sucursal.",
+        "artists_appointment_note": "Todos nuestros artistas pueden atenderte en esta sucursal, solo con cita previa. Agenda por WhatsApp antes de venir.",
+        "index_title": "Nuestras Sucursales",
+        "index_desc": "Visítanos en cualquiera de nuestros estudios en Playa del Carmen y Cancún."
     },
     "contact": {
         "label": "Contacto",
@@ -189,7 +193,13 @@
         "residency_desc": "Nuestros artistas trabajan de forma fija en una sola sucursal. Si quieres tatuarte con un artista en otra sucursal es posible, pero solo con cita previa por WhatsApp.",
         "artist_residency_title": "Dónde encontrar a {name}",
         "artist_residency_desc": "{name} trabaja en nuestro estudio de {location}. Si prefieres tatuarte en {other}, agenda primero por WhatsApp: sin cita previa no podremos atenderte con {name} en otra sucursal.",
-        "group_title": "Estudio {location}"
+        "group_title": "Estudio {location}",
+        "by_appointment": "Con cita en todas las sucursales",
+        "appointment_title": "Solo con cita previa",
+        "appointment_desc": "Nuestros artistas atienden en cualquiera de nuestras sucursales, solo con cita previa. Agenda por WhatsApp en la sucursal que prefieras.",
+        "artist_appointment_title": "Dónde tatuarte con {name}",
+        "artist_appointment_desc": "{name} atiende en cualquiera de nuestras sucursales, solo con cita previa. Elige la sucursal y agenda por WhatsApp.",
+        "book_at": "Agendar en {location}"
     },
     "blog": {
         "label": "Blog",
