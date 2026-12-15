@@ -272,6 +272,7 @@ UI strings live in `messages/es.json` and `messages/en.json`. Structure:
 5. **Self-hosted fonts.** WOFF2 only. Preloaded. Max 2 font families, 3 weights total.
 6. **Image optimization.** `next/image` with WebP, responsive `srcSet`, lazy loading below fold.
 7. **No external scripts.** No analytics on initial load. If analytics needed later, use Vercel Analytics (lightweight) or defer to `afterInteractive`.
+   Exception: ad pixels requested by the client. The global Google Ads tag lives in `src/app/[locale]/layout.tsx`; per-location pixels (`LOCATIONS[].tracking`) load only on that location's page via `LocationPixels` (Google `afterInteractive`, Meta `lazyOnload`).
 8. **Bundle analysis.** Run `@next/bundle-analyzer` before each release to catch bloat.
 
 ---

@@ -19,6 +19,7 @@ import Link from 'next/link';
 import { getAllArtists } from '@/lib/content';
 import ArtistCard from '@/components/artists/ArtistCard';
 import InfoNotice from '@/components/ui/InfoNotice';
+import LocationPixels from '@/components/tracking/LocationPixels';
 import TestimonialSection from '@/components/sections/TestimonialSection';
 import { fetchAllGoogleReviews } from '@/lib/google-reviews';
 import type { Locale, StudioSlug } from '@/types';
@@ -112,6 +113,7 @@ export default async function LocationPage({ params }: Props) {
     return (
         <main className="min-h-screen bg-[#121212]">
             <JsonLd data={jsonLdData} />
+            <LocationPixels tracking={location.tracking} />
             {/* En la página de una sucursal, el WhatsApp flotante va directo a ella */}
             <WhatsAppButton variant="floating" location={location.slug} locale={locale} />
             {/* Hero */}
