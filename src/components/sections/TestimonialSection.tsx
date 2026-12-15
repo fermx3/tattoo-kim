@@ -6,9 +6,11 @@ import type { CombinedGoogleRating } from '@/types';
 interface TestimonialSectionProps {
     combined: CombinedGoogleRating;
     profileUrl: string;
+    /** Título de la sección. Por defecto, el de la home. */
+    title?: string;
 }
 
-export default function TestimonialSection({ combined, profileUrl }: TestimonialSectionProps) {
+export default function TestimonialSection({ combined, profileUrl, title }: TestimonialSectionProps) {
     const t = useTranslations('home');
 
     return (
@@ -20,7 +22,7 @@ export default function TestimonialSection({ combined, profileUrl }: Testimonial
                         {t('google_label')}
                     </p>
                     <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-tight">
-                        {t('google_title')}
+                        {title ?? t('google_title')}
                     </h2>
                 </div>
 

@@ -166,7 +166,8 @@
         "artists_note": "¿Buscas a un artista de {other}? Agenda por WhatsApp antes de venir: sin cita previa solo podremos atenderte con los artistas de esta sucursal.",
         "artists_appointment_note": "Todos nuestros artistas pueden atenderte en esta sucursal, solo con cita previa. Agenda por WhatsApp antes de venir.",
         "index_title": "Nuestras Sucursales",
-        "index_desc": "Visítanos en cualquiera de nuestros estudios en Playa del Carmen y Cancún."
+        "index_desc": "Visítanos en cualquiera de nuestros estudios en Playa del Carmen y Cancún.",
+        "reviews_title": "Lo que Dicen de {location}"
     },
     "contact": {
         "label": "Contacto",
