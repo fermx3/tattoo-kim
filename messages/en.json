@@ -166,7 +166,8 @@
         "artists_note": "Looking for an artist from {other}? Book via WhatsApp before coming in: without an appointment we can only serve you with this studio's artists.",
         "artists_appointment_note": "All our artists can see you at this studio, by appointment only. Book via WhatsApp before coming in.",
         "index_title": "Our Studios",
-        "index_desc": "Visit us at any of our studios in Playa del Carmen and Cancún."
+        "index_desc": "Visit us at any of our studios in Playa del Carmen and Cancún.",
+        "reviews_title": "What Clients Say About {location}"
     },
     "contact": {
         "label": "Contact",

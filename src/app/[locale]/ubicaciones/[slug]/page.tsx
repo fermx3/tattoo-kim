@@ -19,6 +19,8 @@ import Link from 'next/link';
 import { getAllArtists } from '@/lib/content';
 import ArtistCard from '@/components/artists/ArtistCard';
 import InfoNotice from '@/components/ui/InfoNotice';
+import TestimonialSection from '@/components/sections/TestimonialSection';
+import { fetchAllGoogleReviews } from '@/lib/google-reviews';
 import type { Locale, StudioSlug } from '@/types';
 
 const STUDIO_IMAGES: Partial<Record<StudioSlug, { src: string; alt: Record<Locale, string> }[]>> = {
@@ -77,6 +79,12 @@ export default async function LocationPage({ params }: Props) {
     const residentArtists = ARTISTS_BY_APPOINTMENT_ONLY
         ? allArtists
         : allArtists.filter((a) => a.location === location.slug || a.location === 'both');
+
+    // Mismos datos (y misma caché) que la home: no añade llamadas a Google.
+    // Sin reseñas reales de esta sucursal, la sección no se muestra.
+    const googleReviews = (await fetchAllGoogleReviews(locale)).find(
+        (r) => r.location === location.slug,
+    );
 
     const hours = [
         { key: 'weekdays', label: t('weekdays'), value: location.hours.weekdays },
@@ -191,6 +199,15 @@ export default async function LocationPage({ params }: Props) {
                         </div>
                     </div>
                 </section>
+            )}
+
+            {/* Google reviews de esta sucursal */}
+            {googleReviews && googleReviews.reviews.length > 0 && (
+                <TestimonialSection
+                    combined={googleReviews}
+                    profileUrl={googleReviews.profileUrl}
+                    title={t('reviews_title', { location: location.name })}
+                />
             )}
 
             {/* Resident artists */}
