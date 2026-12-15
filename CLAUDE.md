@@ -64,7 +64,7 @@ tattoo-kim/
 │   ├── images/
 │   │   ├── gallery/               # Tattoo/piercing portfolio images
 │   │   ├── artists/               # Artist headshots
-│   │   ├── studio/                # Studio photos (both locations)
+│   │   ├── studio/                # Studio photos (all locations)
 │   │   └── og/                    # Open Graph images
 │   ├── fonts/                     # Self-hosted WOFF2 fonts
 │   ├── favicon.ico
@@ -85,6 +85,7 @@ tattoo-kim/
 │   │   │   │   └── [slug]/
 │   │   │   │       └── page.tsx   # Individual artist
 │   │   │   ├── ubicaciones/
+│   │   │   │   ├── page.tsx       # Índice de sucursales
 │   │   │   │   └── [slug]/
 │   │   │   │       └── page.tsx   # Una página por sucursal (LOCATIONS)
 │   │   │   ├── blog/
@@ -225,7 +226,7 @@ UI strings live in `messages/es.json` and `messages/en.json`. Structure:
 
 - **Metadata API:** Use Next.js `generateMetadata()` on every page for dynamic `<title>`, `<meta description>`, Open Graph, and Twitter Card tags.
 - **Structured Data (JSON-LD):** Inject on every page type:
-  - `LocalBusiness` — both locations (with address, phone, hours, geo).
+  - `LocalBusiness` — every location (with address, phone, hours, geo).
   - `Article` — blog posts.
   - `Person` — artist pages.
   - `BreadcrumbList` — all pages.
@@ -311,6 +312,8 @@ UI strings live in `messages/es.json` and `messages/en.json`. Structure:
 /es/servicios/piercings       → Piercing service page
 /es/artistas                  → Artists listing
 /es/artistas/[slug]           → Individual artist
+/es/ubicaciones               → Locations index
+/es/ubicaciones/5ta-avenida   → 5ta Avenida location
 /es/ubicaciones/playa-del-carmen → Playa del Carmen location
 /es/ubicaciones/cancun        → Cancún location
 /es/blog                      → Blog listing
@@ -326,6 +329,8 @@ UI strings live in `messages/es.json` and `messages/en.json`. Structure:
 /en/services/piercings        → Piercing service page
 /en/artists                   → Artists listing
 /en/artists/[slug]            → Individual artist
+/en/locations                 → Locations index
+/en/locations/5ta-avenida     → 5ta Avenida location
 /en/locations/playa-del-carmen → Playa del Carmen location
 /en/locations/cancun          → Cancún location
 /en/blog                      → Blog listing
