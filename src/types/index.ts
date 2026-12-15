@@ -5,7 +5,7 @@ export type Locale = 'es' | 'en';
  * sucursal nueva: TypeScript marcará cada mapa `Record<StudioSlug, …>` que
  * quede incompleto (WhatsApp, Place IDs de Google, etc.).
  */
-export type StudioSlug = 'playa-del-carmen' | 'cancun';
+export type StudioSlug = '5ta-avenida' | 'playa-del-carmen' | 'cancun';
 
 /** Sucursal de un artista: una concreta o `both` (trabaja en todas). */
 export type Location = StudioSlug | 'both';
@@ -64,6 +64,8 @@ export interface CombinedGoogleRating {
 export interface StudioLocation {
   slug: StudioSlug;
   name: string;
+  /** Ciudad, para la dirección postal del JSON-LD (el nombre no siempre es la ciudad). */
+  city: string;
   /** Abreviatura para badges (ej. "PDC", "CUN"). */
   code: string;
   address: string;

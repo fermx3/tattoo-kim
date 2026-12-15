@@ -49,7 +49,8 @@
         "final_cta_button": "Start a Conversation",
         "portfolio_label": "Our Work",
         "portfolio_title": "Tattoo Portfolio",
-        "portfolio_view_artists": "View all artists"
+        "portfolio_view_artists": "View all artists",
+        "locations_view": "View studio"
     },
     "common": {
         "whatsapp_cta": "Book Your Appointment",
@@ -162,7 +163,10 @@
         "visit_us": "Visit Us",
         "gallery_title": "Explore Our Studio",
         "artists_title": "Artists at This Studio",
-        "artists_note": "Looking for an artist from {other}? Book via WhatsApp before coming in: without an appointment we can only serve you with this studio's artists."
+        "artists_note": "Looking for an artist from {other}? Book via WhatsApp before coming in: without an appointment we can only serve you with this studio's artists.",
+        "artists_appointment_note": "All our artists can see you at this studio, by appointment only. Book via WhatsApp before coming in.",
+        "index_title": "Our Studios",
+        "index_desc": "Visit us at any of our studios in Playa del Carmen and Cancún."
     },
     "contact": {
         "label": "Contact",
@@ -189,7 +193,13 @@
         "residency_desc": "Our artists work permanently at a single studio. Getting tattooed by an artist at a different studio is possible, but only with a prior appointment via WhatsApp.",
         "artist_residency_title": "Where to find {name}",
         "artist_residency_desc": "{name} works at our {location} studio. If you'd rather get tattooed in {other}, book via WhatsApp first: without an appointment we can't arrange a session with {name} at another studio.",
-        "group_title": "{location} Studio"
+        "group_title": "{location} Studio",
+        "by_appointment": "By appointment at all studios",
+        "appointment_title": "By appointment only",
+        "appointment_desc": "Our artists work at any of our studios, by appointment only. Book via WhatsApp at the studio you prefer.",
+        "artist_appointment_title": "Where to get tattooed by {name}",
+        "artist_appointment_desc": "{name} works at any of our studios, by appointment only. Choose a studio and book via WhatsApp.",
+        "book_at": "Book at {location}"
     },
     "blog": {
         "label": "Blog",

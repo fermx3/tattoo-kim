@@ -1,4 +1,5 @@
 import { useTranslations, useLocale } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { LOCATIONS } from '@/lib/constants';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -27,21 +28,28 @@ function PhoneIcon() {
     );
 }
 
-export default function LocationsSection() {
+interface LocationsSectionProps {
+    /** Ocultar el encabezado cuando la página ya tiene su propio hero. */
+    showHeader?: boolean;
+}
+
+export default function LocationsSection({ showHeader = true }: LocationsSectionProps) {
     const t = useTranslations('home');
     const locale = useLocale();
 
     return (
-        <section className="py-32 px-6 lg:px-16 max-w-7xl mx-auto">
+        <section className={`${showHeader ? 'py-32' : 'py-20'} px-6 lg:px-16 max-w-7xl mx-auto`}>
             {/* Header */}
-            <div className="mb-16">
-                <p className="text-[#14b8a6] font-black uppercase tracking-[0.35em] text-xs mb-4">
-                    {t('locations_label')}
-                </p>
-                <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-tight">
-                    {t('locations_title')}
-                </h2>
-            </div>
+            {showHeader && (
+                <div className="mb-16">
+                    <p className="text-[#14b8a6] font-black uppercase tracking-[0.35em] text-xs mb-4">
+                        {t('locations_label')}
+                    </p>
+                    <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-tight">
+                        {t('locations_title')}
+                    </h2>
+                </div>
+            )}
 
             {/* Location cards */}
             <div className={`grid md:grid-cols-2 gap-6 ${LOCATIONS.length > 2 ? 'lg:grid-cols-3' : ''}`}>
@@ -62,7 +70,7 @@ export default function LocationsSection() {
                             </p>
 
                             {/* Name */}
-                            <h3 className="text-2xl font-black uppercase tracking-tighter text-white mb-8 relative z-10">
+                            <h3 className="text-2xl font-black uppercase tracking-tighter text-white mb-8 pr-20 relative z-10">
                                 {location.name}
                             </h3>
 
@@ -96,16 +104,24 @@ export default function LocationsSection() {
                                 </div>
                             </div>
 
-                            {/* CTA */}
-                            <a
-                                href={whatsappUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-10 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-white border-b-2 border-[#14b8a6] pb-1 hover:text-[#14b8a6] hover:gap-4 transition-all duration-300"
-                            >
-                                {t('locations_cta')}
-                                <span>→</span>
-                            </a>
+                            {/* CTAs */}
+                            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-white border-b-2 border-[#14b8a6] pb-1 hover:text-[#14b8a6] hover:gap-4 transition-all duration-300"
+                                >
+                                    {t('locations_cta')}
+                                    <span>→</span>
+                                </a>
+                                <Link
+                                    href={{ pathname: '/ubicaciones/[slug]', params: { slug: location.slug } }}
+                                    className="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors duration-300"
+                                >
+                                    {t('locations_view')}
+                                </Link>
+                            </div>
                         </div>
                     );
                 })}

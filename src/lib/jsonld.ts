@@ -1,6 +1,30 @@
 import { SITE_URL, SITE_NAME } from '@/lib/constants';
 import type { StudioLocation } from '@/types';
 
+/** "09:00 - 24:00" → { opens: '09:00', closes: '23:59' } (schema.org no admite 24:00). */
+function parseHoursRange(range: string): { opens: string; closes: string } {
+    const [opens, closes] = range.split('-').map((part) => part.trim());
+    return { opens, closes: closes === '24:00' ? '23:59' : closes };
+}
+
+function buildOpeningHours(hours: StudioLocation['hours']) {
+    const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+    const groups =
+        hours.weekdays === hours.saturday && hours.saturday === hours.sunday
+            ? [{ days: [...WEEKDAYS, 'Saturday', 'Sunday'], range: hours.weekdays }]
+            : [
+                { days: WEEKDAYS, range: hours.weekdays },
+                { days: ['Saturday'], range: hours.saturday },
+                { days: ['Sunday'], range: hours.sunday },
+            ];
+
+    return groups.map(({ days, range }) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: days,
+        ...parseHoursRange(range),
+    }));
+}
+
 export function buildLocalBusinessJsonLd(location: StudioLocation, locale: string) {
     const locationPath = locale === 'es'
         ? `/es/ubicaciones/${location.slug}`
@@ -15,7 +39,7 @@ export function buildLocalBusinessJsonLd(location: StudioLocation, locale: strin
         address: {
             '@type': 'PostalAddress',
             streetAddress: location.address,
-            addressLocality: location.name,
+            addressLocality: location.city,
             addressRegion: 'Quintana Roo',
             addressCountry: 'MX',
         },
@@ -24,14 +48,7 @@ export function buildLocalBusinessJsonLd(location: StudioLocation, locale: strin
             latitude: location.coords.lat,
             longitude: location.coords.lng,
         },
-        openingHoursSpecification: [
-            {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                opens: '11:00',
-                closes: '22:00',
-            },
-        ],
+        openingHoursSpecification: buildOpeningHours(location.hours),
     };
 }
 

@@ -9,6 +9,8 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildPersonJsonLd, buildBreadcrumbJsonLd } from '@/lib/jsonld';
 import {
+    ARTISTS_BY_APPOINTMENT_ONLY,
+    LOCATIONS,
     SITE_URL,
     formatLocationAlternatives,
     getArtistWhatsAppLocation,
@@ -61,7 +63,11 @@ export default async function ArtistDetailPage({ params }: Props) {
 
     const whatsappLocation = getArtistWhatsAppLocation(artist.location);
     const locationName = getLocationName(artist.location);
-    const isResident = artist.location !== 'both';
+    const isResident = !ARTISTS_BY_APPOINTMENT_ONLY && artist.location !== 'both';
+    // Sin sucursal fija, el artista se agenda en cualquiera: un botón por sucursal.
+    const bookingLocations = ARTISTS_BY_APPOINTMENT_ONLY
+        ? LOCATIONS
+        : LOCATIONS.filter((l) => l.slug === whatsappLocation);
 
     const jsonLdData = [
         buildPersonJsonLd(artist, locale),
@@ -95,7 +101,11 @@ export default async function ArtistDetailPage({ params }: Props) {
                         {/* Info */}
                         <div className="flex flex-col justify-center">
                             <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-4">
-                                {isResident ? t('resident_at', { location: locationName }) : locationName}
+                                {ARTISTS_BY_APPOINTMENT_ONLY
+                                    ? t('by_appointment')
+                                    : isResident
+                                        ? t('resident_at', { location: locationName })
+                                        : locationName}
                             </p>
 
                             <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-white leading-tight mb-2">
@@ -123,6 +133,14 @@ export default async function ArtistDetailPage({ params }: Props) {
                                 <MDXRemote source={artist.content} />
                             </div>
 
+                            {ARTISTS_BY_APPOINTMENT_ONLY && (
+                                <InfoNotice
+                                    className="mt-8"
+                                    title={t('artist_appointment_title', { name: artist.name })}
+                                    description={t('artist_appointment_desc', { name: artist.name })}
+                                />
+                            )}
+
                             {isResident && (
                                 <InfoNotice
                                     className="mt-8"
@@ -138,16 +156,25 @@ export default async function ArtistDetailPage({ params }: Props) {
                                 />
                             )}
 
-                            {/* WhatsApp CTA */}
-                            <div className="mt-8">
-                                <a
-                                    href={buildWhatsAppUrl(whatsappLocation, { artist: artist.name, locationName }, locale)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-block bg-[#14b8a6] text-[#121212] px-10 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"
-                                >
-                                    {t('book_with', { name: artist.name })}
-                                </a>
+                            {/* WhatsApp CTA: uno por sucursal donde se puede agendar */}
+                            <div className="mt-8 flex flex-wrap gap-3">
+                                {bookingLocations.map((location) => (
+                                    <a
+                                        key={location.slug}
+                                        href={buildWhatsAppUrl(
+                                            location.slug,
+                                            { artist: artist.name, locationName: location.name },
+                                            locale,
+                                        )}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-block bg-[#14b8a6] text-[#121212] px-8 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"
+                                    >
+                                        {bookingLocations.length > 1
+                                            ? t('book_at', { location: location.name })
+                                            : t('book_with', { name: artist.name })}
+                                    </a>
+                                ))}
                             </div>
                         </div>
                     </div>

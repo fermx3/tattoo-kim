@@ -3,8 +3,7 @@ import { Link } from '@/i18n/navigation';
 import HomeLink from '@/components/ui/HomeLink';
 import LanguageSwitcher from './LanguageSwitcher';
 import MobileNav from './MobileNav';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
-import { PRIMARY_LOCATION_SLUG } from '@/lib/constants';
+import WhatsAppLocationPicker from '@/components/whatsapp/WhatsAppLocationPicker';
 import type { NavHref } from './MobileNav';
 
 interface HeaderProps {
@@ -16,10 +15,7 @@ const navLinks: { href: NavHref; label: { es: string; en: string } }[] = [
     { href: '/artistas', label: { es: 'Artistas', en: 'Artists' } },
     { href: '/servicios/tatuajes', label: { es: 'Tatuajes', en: 'Tattoos' } },
     { href: '/servicios/piercings', label: { es: 'Piercings', en: 'Piercings' } },
-    {
-        href: { pathname: '/ubicaciones/[slug]', params: { slug: PRIMARY_LOCATION_SLUG } },
-        label: { es: 'Ubicaciones', en: 'Locations' },
-    },
+    { href: '/ubicaciones', label: { es: 'Ubicaciones', en: 'Locations' } },
     { href: '/blog', label: { es: 'Blog', en: 'Blog' } },
 ];
 
@@ -82,14 +78,14 @@ export default function Header({ locale }: HeaderProps) {
                 {/* Right side: Language switcher + CTA + Mobile trigger */}
                 <div className="flex items-center gap-6">
                     <LanguageSwitcher locale={locale} />
-                    <a
-                        href={buildWhatsAppUrl(PRIMARY_LOCATION_SLUG, 'general', locale)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hidden md:inline-block bg-[#134e4a] text-white px-6 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[#14b8a6] transition-all"
+                    <WhatsAppLocationPicker
+                        className="relative hidden md:block"
+                        triggerClassName="inline-block bg-[#134e4a] text-white px-6 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[#14b8a6] transition-all"
+                        locale={locale}
+                        placement="bottom-end"
                     >
                         {ctaLabel[locale]}
-                    </a>
+                    </WhatsAppLocationPicker>
                     <MobileNav links={resolvedLinks} locale={locale} />
                 </div>
             </nav>

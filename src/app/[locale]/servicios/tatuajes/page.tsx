@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import PageHero from '@/components/ui/PageHero';
 import JsonLd from '@/components/ui/JsonLd';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildBreadcrumbJsonLd } from '@/lib/jsonld';
-import { PRIMARY_LOCATION_SLUG, SITE_URL, getArtistWhatsAppLocation, getLocation } from '@/lib/constants';
+import WhatsAppLocationPicker from '@/components/whatsapp/WhatsAppLocationPicker';
+import { ARTISTS_BY_APPOINTMENT_ONLY, SITE_URL, getArtistWhatsAppLocation, getLocation } from '@/lib/constants';
 import { getAllArtists } from '@/lib/content';
 import type { Locale, Artist } from '@/types';
 
@@ -181,10 +181,12 @@ export default async function TattoosPage({ params }: Props) {
                                         className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                                         sizes="(max-width: 768px) 50vw, 33vw"
                                     />
-                                    {/* Location badge */}
-                                    <span className="absolute top-2 right-2 bg-black/60 text-[#14b8a6] text-[10px] font-black uppercase tracking-wider px-2 py-1">
-                                        {getLocationBadge(artist.location)}
-                                    </span>
+                                    {/* Location badge: sin sentido si todos atienden en todas las sucursales */}
+                                    {!ARTISTS_BY_APPOINTMENT_ONLY && (
+                                        <span className="absolute top-2 right-2 bg-black/60 text-[#14b8a6] text-[10px] font-black uppercase tracking-wider px-2 py-1">
+                                            {getLocationBadge(artist.location)}
+                                        </span>
+                                    )}
                                     {/* Hover overlay with artist name */}
                                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 py-3 text-white text-xs font-black uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                         {artist.name}
@@ -237,14 +239,13 @@ export default async function TattoosPage({ params }: Props) {
                         {t('cta_title')}
                     </h2>
                     <p className="text-slate-400 mb-10 text-lg">{t('cta_desc')}</p>
-                    <a
-                        href={buildWhatsAppUrl(PRIMARY_LOCATION_SLUG, 'tattoo', locale)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block bg-[#14b8a6] text-[#121212] px-10 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"
+                    <WhatsAppLocationPicker
+                        triggerClassName="inline-block bg-[#14b8a6] text-[#121212] px-10 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"
+                        context="tattoo"
+                        locale={locale}
                     >
                         {t('cta_button')}
-                    </a>
+                    </WhatsAppLocationPicker>
                 </div>
             </section>
         </main>

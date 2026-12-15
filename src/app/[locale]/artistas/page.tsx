@@ -6,7 +6,7 @@ import PageHero from '@/components/ui/PageHero';
 import JsonLd from '@/components/ui/JsonLd';
 import { buildAlternates } from '@/lib/seo';
 import { buildBreadcrumbJsonLd } from '@/lib/jsonld';
-import { LOCATIONS, SITE_URL, getLocationName } from '@/lib/constants';
+import { ARTISTS_BY_APPOINTMENT_ONLY, LOCATIONS, SITE_URL, getLocationName } from '@/lib/constants';
 import ArtistCard from '@/components/artists/ArtistCard';
 import InfoNotice from '@/components/ui/InfoNotice';
 
@@ -32,19 +32,28 @@ export default async function ArtistsPage({ params }: Props) {
 
     const artists = getAllArtists(locale as Locale);
 
-    // Agrupa por sucursal para que quede claro dónde reside cada artista.
-    const groups = [
-        ...LOCATIONS.map((loc) => ({
-            key: loc.slug,
-            title: t('group_title', { location: loc.name }),
-            artists: artists.filter((a) => a.location === loc.slug),
-        })),
-        {
-            key: 'both',
-            title: getLocationName('both'),
-            artists: artists.filter((a) => a.location === 'both'),
-        },
-    ].filter((g) => g.artists.length > 0);
+    // Agrupa por sucursal para que quede claro dónde reside cada artista. En
+    // modo "solo con cita" no hay sucursal fija: una sola lista sin título.
+    const groups: { key: string; title: string | null; artists: typeof artists }[] = ARTISTS_BY_APPOINTMENT_ONLY
+        ? [{ key: 'all', title: null, artists }]
+        : [
+            ...LOCATIONS.map((loc) => ({
+                key: loc.slug,
+                title: t('group_title', { location: loc.name }),
+                artists: artists.filter((a) => a.location === loc.slug),
+            })),
+            {
+                key: 'both',
+                title: getLocationName('both'),
+                artists: artists.filter((a) => a.location === 'both'),
+            },
+        ].filter((g) => g.artists.length > 0);
+
+    function getLocationLabel(location: (typeof artists)[number]['location']): string {
+        if (ARTISTS_BY_APPOINTMENT_ONLY) return t('by_appointment');
+        if (location === 'both') return getLocationName('both');
+        return t('resident_at', { location: getLocationName(location) });
+    }
 
     const breadcrumb = buildBreadcrumbJsonLd([
         { name: 'Tattoo Kim', url: `${SITE_URL}/${locale}` },
@@ -68,27 +77,25 @@ export default async function ArtistsPage({ params }: Props) {
                         <>
                             <InfoNotice
                                 className="mb-16 max-w-3xl mx-auto"
-                                title={t('residency_title')}
-                                description={t('residency_desc')}
+                                title={t(ARTISTS_BY_APPOINTMENT_ONLY ? 'appointment_title' : 'residency_title')}
+                                description={t(ARTISTS_BY_APPOINTMENT_ONLY ? 'appointment_desc' : 'residency_desc')}
                             />
 
                             <div className="space-y-20">
                                 {groups.map((group) => (
                                     <div key={group.key}>
-                                        <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-8">
-                                            {group.title}
-                                        </h2>
+                                        {group.title && (
+                                            <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-8">
+                                                {group.title}
+                                            </h2>
+                                        )}
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5">
                                             {group.artists.map((artist) => (
                                                 <ArtistCard
                                                     key={artist.slug}
                                                     artist={artist}
                                                     locale={locale}
-                                                    locationLabel={
-                                                        artist.location === 'both'
-                                                            ? getLocationName('both')
-                                                            : t('resident_at', { location: getLocationName(artist.location) })
-                                                    }
+                                                    locationLabel={getLocationLabel(artist.location)}
                                                     viewWorkLabel={t('view_work')}
                                                 />
                                             ))}

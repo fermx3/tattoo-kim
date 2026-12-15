@@ -4,6 +4,7 @@ export type { StudioSlug };
 
 // ─── WhatsApp ────────────────────────────────────────────────────────────────
 export const WHATSAPP_NUMBERS = {
+    '5ta-avenida': '529843128833',     // +52 984 312 8833
     'playa-del-carmen': '529842809885', // +52 984 280 9885
     cancun: '529841447501',            // +52 984 144 7501
 } as const satisfies Record<StudioSlug, string>;
@@ -17,10 +18,32 @@ export const SITE_URL = 'https://www.tattookim.com.mx';
 export const DEFAULT_LOCALE = 'es';
 
 // ─── Locations ───────────────────────────────────────────────────────────────
+// El orden importa: es el orden de las tarjetas, del footer y del selector de
+// WhatsApp. La sucursal principal va primero.
 export const LOCATIONS: StudioLocation[] = [
+    {
+        slug: '5ta-avenida',
+        name: '5ta Avenida',
+        city: 'Playa del Carmen',
+        code: '5TA',
+        address: '5ta Avenida entre Calle 10 y Calle 12, Gonzalo Guerrero, 77710 Playa del Carmen, Q.R.',
+        phone: WHATSAPP_NUMBERS['5ta-avenida'],
+        phoneDisplay: '+52 984 312 8833',
+        mapUrl: 'https://maps.app.goo.gl/LSvTqZ1tw3W734Hq9',
+        hours: {
+            weekdays: '09:00 - 24:00',
+            saturday: '09:00 - 24:00',
+            sunday: '09:00 - 24:00',
+        },
+        coords: {
+            lat: 20.6274788,
+            lng: -87.0716589,
+        },
+    },
     {
         slug: 'playa-del-carmen',
         name: 'Playa del Carmen',
+        city: 'Playa del Carmen',
         code: 'PDC',
         address: 'Av 30 Esquina Calle 72, Colonia Gonzalo Guerrero, Playa del Carmen, Q.R.',
         phone: WHATSAPP_NUMBERS['playa-del-carmen'],
@@ -39,6 +62,7 @@ export const LOCATIONS: StudioLocation[] = [
     {
         slug: 'cancun',
         name: 'Cancún',
+        city: 'Cancún',
         code: 'CUN',
         address: 'Av. Tulúm 232, SMZ 4, 77500 Cancún, Q.R.',
         phone: WHATSAPP_NUMBERS.cancun,
@@ -57,10 +81,17 @@ export const LOCATIONS: StudioLocation[] = [
 ];
 
 /**
- * Sucursal principal: destino por defecto de los CTAs genéricos de WhatsApp
- * (botón flotante, hero, header) y del link "Ubicaciones" del menú.
+ * Sucursal principal. Los CTAs genéricos de WhatsApp no la usan (preguntan la
+ * sucursal); queda como respaldo para artistas `both` sin modo "solo con cita".
  */
-export const PRIMARY_LOCATION_SLUG: StudioSlug = 'playa-del-carmen';
+export const PRIMARY_LOCATION_SLUG: StudioSlug = '5ta-avenida';
+
+/**
+ * Modo temporal pedido por el estudio (dic 2026): todos los artistas atienden
+ * en cualquier sucursal, solo con cita previa. Oculta la sucursal fija de cada
+ * artista sin borrarla del frontmatter; en `false` vuelve el esquema anterior.
+ */
+export const ARTISTS_BY_APPOINTMENT_ONLY: boolean = true;
 
 export function getLocation(slug: StudioSlug): StudioLocation {
     const location = LOCATIONS.find((l) => l.slug === slug);

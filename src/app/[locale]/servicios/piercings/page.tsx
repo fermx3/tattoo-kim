@@ -2,10 +2,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import PageHero from '@/components/ui/PageHero';
 import JsonLd from '@/components/ui/JsonLd';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildBreadcrumbJsonLd } from '@/lib/jsonld';
-import { PRIMARY_LOCATION_SLUG, SITE_URL } from '@/lib/constants';
+import WhatsAppLocationPicker from '@/components/whatsapp/WhatsAppLocationPicker';
+import { SITE_URL } from '@/lib/constants';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -125,14 +125,13 @@ export default async function PiercingsPage({ params }: Props) {
                         {t('piercings_cta_title')}
                     </h2>
                     <p className="text-slate-400 mb-10 text-lg">{t('piercings_cta_desc')}</p>
-                    <a
-                        href={buildWhatsAppUrl(PRIMARY_LOCATION_SLUG, 'piercing', locale)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block bg-[#14b8a6] text-[#121212] px-10 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"
+                    <WhatsAppLocationPicker
+                        triggerClassName="inline-block bg-[#14b8a6] text-[#121212] px-10 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300"
+                        context="piercing"
+                        locale={locale}
                     >
                         {t('piercings_cta_button')}
-                    </a>
+                    </WhatsAppLocationPicker>
                 </div>
             </section>
         </main>

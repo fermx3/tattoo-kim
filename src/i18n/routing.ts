@@ -23,6 +23,10 @@ export const routing = defineRouting({
             es: '/artistas/[slug]',
             en: '/artists/[slug]',
         },
+        '/ubicaciones': {
+            es: '/ubicaciones',
+            en: '/locations',
+        },
         // Una sola ruta para todas las sucursales: los slugs válidos salen de
         // LOCATIONS vía generateStaticParams en ubicaciones/[slug]/page.tsx.
         '/ubicaciones/[slug]': {
