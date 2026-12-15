@@ -83,4 +83,11 @@ export interface StudioLocation {
     lat: number;
     lng: number;
   };
+  /** Pixeles de anuncios propios de la sucursal; se cargan solo en su página. */
+  tracking?: {
+    /** Google Ads, formato "AW-123…". */
+    googleAdsId?: string;
+    /** Meta (Facebook) Pixel, solo dígitos. */
+    metaPixelId?: string;
+  };
 }

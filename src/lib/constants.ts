@@ -39,6 +39,11 @@ export const LOCATIONS: StudioLocation[] = [
             lat: 20.6274788,
             lng: -87.0716589,
         },
+        // Doc del cliente "PIXELES KIM 5TA" (confirmado 2026-12-15).
+        tracking: {
+            googleAdsId: 'AW-11239670548',
+            metaPixelId: '300266659048557',
+        },
     },
     {
         slug: 'playa-del-carmen',
