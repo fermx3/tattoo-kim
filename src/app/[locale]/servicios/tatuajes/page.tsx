@@ -42,11 +42,11 @@ const styleToSpecialties: Record<string, string[]> = {
     lettering: ['lettering'],
     neo_traditional: ['neo-traditional'],
     color: ['color'],
-    fine_line: ['fine-line'],
+    fine_line: ['fine-line', 'dotwork'],
     illustrative: ['illustrative', 'cartoon'],
-    realism: ['realismo', 'realism'],
+    realism: ['realismo', 'realism', 'black-and-grey'],
     chicano: ['chicano'],
-    tribal: ['tribal'],
+    tribal: ['tribal', 'ornamental'],
 };
 
 const steps = [1, 2, 3, 4] as const;
