@@ -215,7 +215,7 @@
 - [x] Alta de la sucursal 5ta Avenida: `StudioSlug`, `LOCATIONS`, `google-reviews.ts`, `VALID_LOCATIONS`, `STUDIO_IMAGES`, `lighthouserc.json`
 - [x] Selector de sucursal en todos los CTAs genéricos de WhatsApp (sin JS, `<details>`)
 - [x] Artistas solo con cita en todas las sucursales (`ARTISTS_BY_APPOINTMENT_ONLY`, temporal)
-- [ ] Obtener el Place ID de la 5ta Avenida y configurar `GOOGLE_PLACE_ID_5TA` en Vercel
+- [x] Obtener el Place ID de la 5ta Avenida y configurar `GOOGLE_PLACE_ID_5TA` en Vercel (2026-12-14; requiere redeploy para aplicarse)
 - [x] Títulos SEO y `hero_subtitle`: el cliente decidió dejarlos con "Playa del Carmen & Cancún"
 
 ---
