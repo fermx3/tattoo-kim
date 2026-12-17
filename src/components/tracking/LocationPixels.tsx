@@ -13,7 +13,8 @@ interface LocationPixelsProps {
  * Pixeles de anuncios propios de una sucursal, solo en su página.
  * - Google Ads: reusa el gtag.js que carga el layout (AW global) y solo
  *   añade el `config` de esta cuenta; la cola de dataLayer tolera el orden.
- * - Meta Pixel: `lazyOnload` para no competir con la carga de la página.
+ * - Meta Pixel: `afterInteractive`. Con `lazyOnload` se perdían las visitas
+ *   que vienen de un anuncio y salen rápido; el costo en velocidad es mínimo.
  */
 export default function LocationPixels({ tracking }: LocationPixelsProps) {
     if (!tracking) return null;
@@ -29,7 +30,7 @@ gtag('config', '${googleAdsId}');`}
                 </Script>
             )}
             {metaPixelId && META_PIXEL_ID.test(metaPixelId) && (
-                <Script id={`meta-pixel-${metaPixelId}`} strategy="lazyOnload">
+                <Script id={`meta-pixel-${metaPixelId}`} strategy="afterInteractive">
                     {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;
 n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;

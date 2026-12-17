@@ -2,39 +2,37 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import PageHero from '@/components/ui/PageHero';
+import { Link } from '@/i18n/navigation';
 import JsonLd from '@/components/ui/JsonLd';
-import {
-    ARTISTS_BY_APPOINTMENT_ONLY,
-    LOCATIONS,
-    SITE_URL,
-    formatLocationAlternatives,
-    getOtherLocations,
-} from '@/lib/constants';
+import SectionHeading from '@/components/ui/SectionHeading';
+import { MapPinIcon } from '@/components/ui/LocationIcons';
+import LocationTopBar from '@/components/location/LocationTopBar';
+import LocationHero from '@/components/location/LocationHero';
+import LocationArtistCard from '@/components/location/LocationArtistCard';
+import MobileContactBar from '@/components/location/MobileContactBar';
+import TestimonialSection from '@/components/sections/TestimonialSection';
 import WhatsAppButton from '@/components/whatsapp/WhatsAppButton';
+import WhatsAppIcon from '@/components/whatsapp/WhatsAppIcon';
+import LocationPixels from '@/components/tracking/LocationPixels';
+import ConversionTracker from '@/components/tracking/ConversionTracker';
+import { ARTISTS_BY_APPOINTMENT_ONLY, GLOBAL_ADS_CONVERSION, LOCATIONS, SITE_URL } from '@/lib/constants';
+import { getAllArtists } from '@/lib/content';
+import { fetchAllGoogleReviews } from '@/lib/google-reviews';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { buildAlternates } from '@/lib/seo';
 import { buildLocalBusinessJsonLd, buildBreadcrumbJsonLd } from '@/lib/jsonld';
-import Link from 'next/link';
-import { getAllArtists } from '@/lib/content';
-import ArtistCard from '@/components/artists/ArtistCard';
-import InfoNotice from '@/components/ui/InfoNotice';
-import LocationPixels from '@/components/tracking/LocationPixels';
-import TestimonialSection from '@/components/sections/TestimonialSection';
-import { fetchAllGoogleReviews } from '@/lib/google-reviews';
-import type { Locale, StudioSlug } from '@/types';
+import type { Artist, Locale, StudioSlug } from '@/types';
 
+// Fotos del estudio (la fachada ya va en el hero).
 const STUDIO_IMAGES: Partial<Record<StudioSlug, { src: string; alt: Record<Locale, string> }[]>> = {
     '5ta-avenida': [
         { src: '/images/studio/5ta-avenida-entrada.webp', alt: { es: 'Entrada de Tattoo Kim 5ta Avenida', en: 'Entrance to Tattoo Kim 5ta Avenida' } },
-        { src: '/images/studio/5ta-avenida-fachada.webp', alt: { es: 'Fachada de Tattoo Kim sobre la 5ta Avenida', en: 'Tattoo Kim storefront on 5ta Avenida' } },
         { src: '/images/studio/5ta-avenida-interior-1.webp', alt: { es: 'Interior del estudio Tattoo Kim 5ta Avenida', en: 'Inside the Tattoo Kim 5ta Avenida studio' } },
         { src: '/images/studio/5ta-avenida-interior-2.webp', alt: { es: 'Área de trabajo de Tattoo Kim 5ta Avenida', en: 'Work area at Tattoo Kim 5ta Avenida' } },
         { src: '/images/studio/5ta-avenida-interior-3.webp', alt: { es: 'Camillas de tatuaje en Tattoo Kim 5ta Avenida', en: 'Tattoo beds at Tattoo Kim 5ta Avenida' } },
         { src: '/images/studio/5ta-avenida-recepcion.webp', alt: { es: 'Recepción de Tattoo Kim 5ta Avenida', en: 'Reception at Tattoo Kim 5ta Avenida' } },
     ],
     cancun: [
-        { src: '/images/studio/cancun-exterior-2.webp', alt: { es: 'Fachada Tattoo Kim Cancún', en: 'Tattoo Kim Cancún storefront' } },
         { src: '/images/studio/cancun-interior-lounge.webp', alt: { es: 'Sala de espera Tattoo Kim Cancún', en: 'Tattoo Kim Cancún waiting room' } },
         { src: '/images/studio/cancun-interior-piercing.webp', alt: { es: 'Zona de piercing Tattoo Kim Cancún', en: 'Tattoo Kim Cancún piercing area' } },
         { src: '/images/studio/cancun-exterior-3.webp', alt: { es: 'Entrada Tattoo Kim Cancún', en: 'Tattoo Kim Cancún entrance' } },
@@ -47,6 +45,17 @@ type Props = {
     params: Promise<{ locale: string; slug: string }>;
 };
 
+/** Hasta `max` trabajos, alternando artistas para que el portafolio sea variado. */
+function pickWorks(artists: Artist[], max: number): { src: string; artist: Artist }[] {
+    const works: { src: string; artist: Artist }[] = [];
+    for (let round = 0; works.length < max; round++) {
+        const batch = artists.filter((a) => a.gallery && a.gallery[round]);
+        if (batch.length === 0) break;
+        batch.forEach((artist) => works.length < max && works.push({ src: artist.gallery![round], artist }));
+    }
+    return works;
+}
+
 export async function generateStaticParams() {
     return LOCATIONS.map((loc) => ({ slug: loc.slug }));
 }
@@ -55,12 +64,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale, slug } = await params;
     const location = LOCATIONS.find((l) => l.slug === slug);
     if (!location) return {};
+    const lang = locale as Locale;
+    const t = await getTranslations({ locale, namespace: 'locations' });
     return {
-        title: locale === 'es'
-            ? `Estudio ${location.name} | Tattoo Kim`
-            : `${location.name} Studio | Tattoo Kim`,
-        description: location.address,
+        // absolute: el título ya trae "| Tattoo Kim"; sin esto, la plantilla del layout lo duplicaría.
+        title: { absolute: location.landing.seoTitle[lang] },
+        description: t('meta_description', { place: location.landing.place[lang], hours: location.hours.weekdays }),
         alternates: buildAlternates(locale, `/ubicaciones/${slug}`, `/locations/${slug}`),
+        openGraph: location.facade ? { images: [{ url: location.facade.portrait.src, alt: location.facade.alt[lang] }] } : undefined,
     };
 }
 
@@ -71,139 +82,126 @@ export default async function LocationPage({ params }: Props) {
     if (!location) notFound();
 
     setRequestLocale(locale);
-
+    const lang = locale as Locale;
     const t = await getTranslations({ locale, namespace: 'locations' });
-    const otherLocations = getOtherLocations(location.slug);
     const studioImages = STUDIO_IMAGES[location.slug] ?? [];
-    const tArtists = await getTranslations({ locale, namespace: 'artists' });
-    const allArtists = getAllArtists(locale as Locale);
-    const residentArtists = ARTISTS_BY_APPOINTMENT_ONLY
-        ? allArtists
+    const { landing } = location;
+
+    // Artistas fijos de la sucursal; en modo "solo con cita" nadie lo es y la sección no sale.
+    const allArtists = getAllArtists(lang);
+    const residents = ARTISTS_BY_APPOINTMENT_ONLY
+        ? []
         : allArtists.filter((a) => a.location === location.slug || a.location === 'both');
+    const works = pickWorks(residents.length > 0 ? residents : allArtists, 6);
 
     // Mismos datos (y misma caché) que la home: no añade llamadas a Google.
-    // Sin reseñas reales de esta sucursal, la sección no se muestra.
-    const googleReviews = (await fetchAllGoogleReviews(locale)).find(
-        (r) => r.location === location.slug,
+    const googleReviews = (await fetchAllGoogleReviews(locale)).find((r) => r.location === location.slug);
+
+    const googleSendTo = [location.tracking?.googleAdsConversion, GLOBAL_ADS_CONVERSION].filter(
+        (id): id is string => Boolean(id),
     );
 
-    const hours = [
-        { key: 'weekdays', label: t('weekdays'), value: location.hours.weekdays },
-        { key: 'saturday', label: t('saturday'), value: location.hours.saturday },
-        { key: 'sunday', label: t('sunday'), value: location.hours.sunday },
-    ];
+    const facts = [
+        { label: t('fact_hours'), value: t('open_daily', { hours: location.hours.weekdays }) },
+        { label: t('fact_languages'), value: t('fact_languages_value') },
+        landing.appointments && { label: t('fact_appointments'), value: landing.appointments[lang] },
+        landing.payments && { label: t('fact_payments'), value: landing.payments[lang] },
+        { label: t('fact_address'), value: location.shortAddress },
+    ].filter((f): f is { label: string; value: string } => Boolean(f));
 
-    // Deduplicate rows with identical label + value
-    const uniqueHours = hours.filter(
-        (h, i, arr) => arr.findIndex((x) => x.label === h.label && x.value === h.value) === i
-    );
-
+    const locationsPath = locale === 'es' ? 'ubicaciones' : 'locations';
     const jsonLdData = [
         buildLocalBusinessJsonLd(location, locale),
         buildBreadcrumbJsonLd([
             { name: 'Tattoo Kim', url: `${SITE_URL}/${locale}` },
-            {
-                name: locale === 'es' ? 'Ubicaciones' : 'Locations',
-                url: `${SITE_URL}/${locale}/${locale === 'es' ? 'ubicaciones' : 'locations'}`,
-            },
-            { name: location.name, url: `${SITE_URL}/${locale}/${locale === 'es' ? 'ubicaciones' : 'locations'}/${slug}` },
+            { name: t('breadcrumb_locations'), url: `${SITE_URL}/${locale}/${locationsPath}` },
+            { name: location.name, url: `${SITE_URL}/${locale}/${locationsPath}/${slug}` },
         ]),
     ];
 
     return (
-        <main className="min-h-screen bg-[#121212]">
+        <main className="min-h-screen bg-[#121212] pt-20 pb-20 md:pt-28 md:pb-0">
             <JsonLd data={jsonLdData} />
             <LocationPixels tracking={location.tracking} />
-            {/* En la página de una sucursal, el WhatsApp flotante va directo a ella */}
-            <WhatsAppButton variant="floating" location={location.slug} locale={locale} />
-            {/* Hero */}
-            <PageHero
-                label={t('label')}
-                title={location.name}
-                description={location.address}
+            <ConversionTracker googleSendTo={googleSendTo} />
+            {/* Escritorio: WhatsApp flotante directo a esta sucursal. Celular: barra fija. */}
+            <div className="hidden md:block">
+                <WhatsAppButton variant="floating" location={location.slug} locale={locale} />
+            </div>
+            <MobileContactBar location={location} locale={lang} />
+
+            <LocationTopBar location={location} />
+            <LocationHero
+                location={location}
+                locale={lang}
+                rating={googleReviews ? { score: googleReviews.score, totalReviews: googleReviews.totalReviews } : undefined}
             />
 
-            {/* Info grid */}
-            <section className="py-20 px-6">
-                <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
-
-                    {/* Hours */}
-                    <div>
-                        <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-8">
-                            {t('hours_title')}
-                        </h2>
-                        <div className="space-y-4">
-                            {uniqueHours.map(({ key, label, value }) => (
-                                <div
-                                    key={key}
-                                    className="flex items-center justify-between border-b border-white/5 pb-4"
-                                >
-                                    <span className="text-sm text-slate-400 font-medium">{label}</span>
-                                    <span className="text-sm text-white font-black">{value}</span>
-                                </div>
-                            ))}
+            {/* Datos rápidos */}
+            <section className="mx-auto max-w-7xl px-6 lg:px-16">
+                <dl className="grid grid-cols-2 gap-px border border-white/10 bg-white/10 lg:grid-flow-col lg:auto-cols-fr">
+                    {facts.map((fact) => (
+                        <div key={fact.label} className="bg-[#161616] p-5 md:p-7">
+                            <dt className="mb-2 text-[11px] font-black uppercase tracking-[0.25em] text-[#14b8a6]">{fact.label}</dt>
+                            <dd className="text-sm text-slate-200 md:text-[15px]">{fact.value}</dd>
                         </div>
-                    </div>
-
-                    {/* Address + actions */}
-                    <div className="flex flex-col gap-6">
-                        <div>
-                            <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-4">
-                                {t('visit_us')}
-                            </h2>
-                            <p className="text-slate-300 text-base leading-relaxed">{location.address}</p>
-                        </div>
-
-                        <a
-                            href={location.mapUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-3 border border-white/20 text-white px-6 py-4 text-[11px] font-black uppercase tracking-widest hover:border-[#14b8a6] hover:text-[#14b8a6] transition-all duration-300 w-fit"
-                        >
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                <circle cx="12" cy="10" r="3" />
-                            </svg>
-                            {t('map_cta')}
-                        </a>
-
-                        <a
-                            href={buildWhatsAppUrl(location.slug, 'general', locale)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-block bg-[#14b8a6] text-[#121212] px-6 py-4 text-[11px] font-black uppercase tracking-widest hover:bg-white transition-colors duration-300 w-fit"
-                        >
-                            {t('whatsapp_cta')}
-                        </a>
-                    </div>
-                </div>
+                    ))}
+                </dl>
             </section>
 
-            {/* Studio gallery */}
-            {studioImages.length > 0 && (
-                <section className="py-20 px-6 border-t border-white/5">
-                    <div className="max-w-5xl mx-auto">
-                        <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-10 text-center">
-                            {t('gallery_title')}
-                        </h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {studioImages.map((img) => (
-                                <div key={img.src} className="relative aspect-[4/3] overflow-hidden group">
-                                    <Image
-                                        src={img.src}
-                                        alt={img.alt[locale === 'en' ? 'en' : 'es']}
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                    />
-                                </div>
-                            ))}
-                        </div>
+            {/* Portafolio */}
+            {works.length > 0 && (
+                <section className="mx-auto max-w-7xl px-6 pt-24 md:pt-28 lg:px-16">
+                    <SectionHeading
+                        label={t('portfolio_label')}
+                        title={t('portfolio_title')}
+                        aside={
+                            <Link
+                                href="/artistas"
+                                className="border-b-2 border-[#14b8a6] pb-1 text-xs font-black uppercase tracking-[0.2em] text-slate-300 hover:text-white"
+                            >
+                                {t('portfolio_cta')} →
+                            </Link>
+                        }
+                    />
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+                        {works.map(({ src, artist }) => (
+                            <Link
+                                key={src}
+                                href={{ pathname: '/artistas/[slug]', params: { slug: artist.slug } }}
+                                className="group relative block aspect-[3/4] overflow-hidden bg-[#1c1c1c]"
+                            >
+                                <Image
+                                    src={src}
+                                    alt={t('work_by', { name: artist.name })}
+                                    fill
+                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
+                                    className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                                />
+                            </Link>
+                        ))}
+                    </div>
+                    {residents.length === 0 && <p className="mt-4 text-sm text-slate-400">{t('portfolio_note')}</p>}
+                </section>
+            )}
+
+            {/* Artistas fijos de la sucursal (solo si hay) */}
+            {residents.length > 0 && (
+                <section className="mx-auto max-w-7xl px-6 pt-24 md:pt-28 lg:px-16">
+                    <SectionHeading
+                        label={t('team_label')}
+                        title={t('team_title', { location: location.name })}
+                        aside={<p className="max-w-sm text-sm leading-relaxed text-slate-400">{t('team_desc')}</p>}
+                    />
+                    <div className="grid gap-4 lg:grid-cols-2">
+                        {residents.map((artist) => (
+                            <LocationArtistCard key={artist.slug} artist={artist} location={location} locale={lang} />
+                        ))}
                     </div>
                 </section>
             )}
 
-            {/* Google reviews de esta sucursal */}
+            {/* Reseñas de Google de esta sucursal (sin reseñas reales, no sale) */}
             {googleReviews && googleReviews.reviews.length > 0 && (
                 <TestimonialSection
                     combined={googleReviews}
@@ -212,64 +210,89 @@ export default async function LocationPage({ params }: Props) {
                 />
             )}
 
-            {/* Resident artists */}
-            {residentArtists.length > 0 && (
-                <section className="py-20 px-6 border-t border-white/5">
-                    <div className="max-w-5xl mx-auto">
-                        <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#14b8a6] mb-10 text-center">
-                            {t('artists_title')}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5">
-                            {residentArtists.map((artist) => (
-                                <ArtistCard
-                                    key={artist.slug}
-                                    artist={artist}
-                                    locale={locale}
-                                    locationLabel={
-                                        ARTISTS_BY_APPOINTMENT_ONLY
-                                            ? tArtists('by_appointment')
-                                            : tArtists('resident_at', { location: location.name })
-                                    }
-                                    viewWorkLabel={tArtists('view_work')}
-                                />
+            {/* El estudio: texto propio (cuando exista) y fotos */}
+            {(landing.about || studioImages.length > 0) && (
+                <section className="mx-auto max-w-7xl px-6 pt-24 md:pt-28 lg:px-16">
+                    <div className={landing.about ? 'grid items-start gap-12 lg:grid-cols-[5fr_7fr]' : ''}>
+                        <div className={landing.about ? 'flex flex-col gap-5' : ''}>
+                            <SectionHeading
+                                label={t('studio_label')}
+                                title={t('studio_title', { location: location.name })}
+                                className={landing.about ? '' : 'mb-9'}
+                            />
+                            {landing.about?.[lang].map((paragraph) => (
+                                <p key={paragraph.slice(0, 32)} className="text-base font-light leading-relaxed text-slate-300">
+                                    {paragraph}
+                                </p>
                             ))}
                         </div>
-                        <InfoNotice
-                            className="mt-10"
-                            title={tArtists(ARTISTS_BY_APPOINTMENT_ONLY ? 'appointment_title' : 'residency_title')}
-                            description={
-                                ARTISTS_BY_APPOINTMENT_ONLY
-                                    ? t('artists_appointment_note')
-                                    : t('artists_note', {
-                                        other: formatLocationAlternatives(otherLocations.map((l) => l.name), locale),
-                                    })
-                            }
-                        />
+                        {studioImages.length > 0 && (
+                            <div className={`grid grid-cols-2 gap-2 ${landing.about ? '' : 'lg:grid-cols-3'}`}>
+                                {studioImages.map((img) => (
+                                    <div key={img.src} className="relative aspect-[4/3] overflow-hidden">
+                                        <Image
+                                            src={img.src}
+                                            alt={img.alt[lang]}
+                                            fill
+                                            className="object-cover"
+                                            sizes="(max-width: 1024px) 50vw, 33vw"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </section>
             )}
 
-            {/* Other locations callout */}
-            {otherLocations.length > 0 && (
-                <section className="py-16 px-6 border-t border-white/5">
-                    <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-                        <p className="text-slate-400 text-sm uppercase tracking-widest font-black">
-                            {t('other_location')}
-                        </p>
-                        <div className="flex flex-wrap justify-center sm:justify-end gap-x-8 gap-y-3">
-                            {otherLocations.map((other) => (
-                                <Link
-                                    key={other.slug}
-                                    href={`/${locale}/${locale === 'es' ? 'ubicaciones' : 'locations'}/${other.slug}`}
-                                    className="text-lg font-black text-white hover:text-[#14b8a6] transition-colors tracking-tight"
-                                >
-                                    {other.name} →
-                                </Link>
-                            ))}
-                        </div>
+            {/* Cómo llegar */}
+            <section className="mx-auto max-w-7xl px-6 pt-24 md:pt-28 lg:px-16">
+                <div className="flex flex-col gap-5 border border-white/10 bg-[#171717] p-8 md:p-12">
+                    <SectionHeading
+                        label={t('directions_label')}
+                        title={t('directions_title', { location: location.name })}
+                        className=""
+                    />
+                    <p className="flex gap-3 text-base font-light leading-relaxed text-slate-300">
+                        <MapPinIcon className="mt-1 size-[18px] shrink-0 text-[#14b8a6]" />
+                        {location.address}
+                    </p>
+                    {landing.directions && (
+                        <p className="text-[15px] leading-relaxed text-slate-400">{landing.directions[lang]}</p>
+                    )}
+                    <a
+                        href={location.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-conversion="directions"
+                        className="inline-flex min-h-[52px] w-fit items-center bg-[#14b8a6] px-7 text-xs font-black uppercase tracking-[0.18em] text-[#0b0b0b] transition-colors hover:bg-[#5eead4]"
+                    >
+                        {t('open_maps')} <span aria-hidden="true">&nbsp;↗</span>
+                    </a>
+                </div>
+            </section>
+
+            {/* CTA final */}
+            <section className="mx-auto max-w-7xl px-6 py-24 md:py-28 lg:px-16">
+                <div className="flex flex-wrap items-center justify-between gap-7 bg-[#14b8a6] p-8 text-[#0b0b0b] md:p-14">
+                    <div>
+                        <h2 className="mb-2 text-3xl font-black uppercase leading-none tracking-tighter md:text-[40px]">
+                            {t('final_title')}
+                        </h2>
+                        <p className="text-base font-medium">{t('final_desc', { location: location.name })}</p>
                     </div>
-                </section>
-            )}
+                    <a
+                        href={buildWhatsAppUrl(location.slug, 'general', locale)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-conversion="whatsapp"
+                        className="inline-flex min-h-[52px] items-center gap-2.5 bg-[#0b0b0b] px-7 text-xs font-black uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#1f1f1f]"
+                    >
+                        <WhatsAppIcon className="size-4" />
+                        {t('write_whatsapp')}
+                    </a>
+                </div>
+            </section>
         </main>
     );
 }

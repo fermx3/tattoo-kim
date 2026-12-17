@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME } from '@/lib/constants';
+import { SITE_URL, SITE_NAME, INSTAGRAM_URL } from '@/lib/constants';
 import type { StudioLocation } from '@/types';
 
 /** "09:00 - 24:00" → { opens: '09:00', closes: '23:59' } (schema.org no admite 24:00). */
@@ -49,6 +49,10 @@ export function buildLocalBusinessJsonLd(location: StudioLocation, locale: strin
             longitude: location.coords.lng,
         },
         openingHoursSpecification: buildOpeningHours(location.hours),
+        hasMap: location.mapUrl,
+        sameAs: [INSTAGRAM_URL],
+        knowsLanguage: ['es', 'en'],
+        ...(location.facade && { image: `${SITE_URL}${location.facade.portrait.src}` }),
     };
 }
 

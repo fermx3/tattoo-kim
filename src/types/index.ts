@@ -91,9 +91,34 @@ export interface StudioLocation {
     googleAdsId?: string;
     /** Meta (Facebook) Pixel, solo dígitos. */
     metaPixelId?: string;
+    /** Conversión de Google Ads de la sucursal, formato "AW-123…/etiqueta". */
+    googleAdsConversion?: string;
   };
   /** Foto de la fachada. Sin ella, las tarjetas muestran el logo como respaldo. */
   facade?: StudioFacade;
+  /** Textos de la landing de la sucursal (destino de los anuncios). */
+  landing: StudioLanding;
+}
+
+/**
+ * Contenido propio de cada landing. Los campos opcionales esperan datos del
+ * estudio: mientras falten, su bloque no se muestra.
+ */
+export interface StudioLanding {
+  /** H1: debe coincidir con el texto de los anuncios de la sucursal. */
+  headline: Record<Locale, string>;
+  /** <title>, ~60 caracteres, con servicio + zona. */
+  seoTitle: Record<Locale, string>;
+  /** Lugar para frases como "Estudio de tatuajes en …" (meta description). */
+  place: Record<Locale, string>;
+  /** Párrafos propios de la sucursal (300–500 palabras, distintos en cada una). */
+  about?: Record<Locale, string[]>;
+  /** Puntos de referencia y cómo reconocer el local. */
+  directions?: Record<Locale, string>;
+  /** Formas de pago, p. ej. "Efectivo, tarjeta y dólares". */
+  payments?: Record<Locale, string>;
+  /** Política de citas, p. ej. "Tatuajes con cita; piercings sin cita". */
+  appointments?: Record<Locale, string>;
 }
 
 export interface FacadeImage {

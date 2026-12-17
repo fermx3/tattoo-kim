@@ -7,6 +7,15 @@ import { Link } from '@/i18n/navigation';
 
 export type NavHref = ComponentProps<typeof Link>['href'];
 
+/** Entrada de un submenú (p. ej. cada sucursal bajo Ubicaciones). */
+export interface NavSubLink {
+    href: NavHref;
+    label: string;
+    /** Línea secundaria: ciudad o calle. */
+    detail: string;
+    hours: string;
+}
+
 // Detecta la hidratación sin setState dentro de un efecto: en servidor el
 // snapshot es false, en cliente true. Necesario porque los portales requieren
 // document. Ver react-hooks/set-state-in-effect.
@@ -15,12 +24,15 @@ const getSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 interface MobileNavProps {
-    links: { href: NavHref; label: string }[];
+    links: { href: NavHref; label: string; children?: NavSubLink[] }[];
     locale: 'es' | 'en';
+    /** Texto del enlace "Ver todas" al final de un submenú. */
+    allLabel: string;
 }
 
-export default function MobileNav({ links, locale }: MobileNavProps) {
+export default function MobileNav({ links, locale, allLabel }: MobileNavProps) {
     const [open, setOpen] = useState(false);
+    const [expanded, setExpanded] = useState<string | null>(null);
     const mounted = useSyncExternalStore(subscribeToNothing, getSnapshot, getServerSnapshot);
 
     useEffect(() => {
@@ -112,11 +124,72 @@ export default function MobileNav({ links, locale }: MobileNavProps) {
             {/* Links */}
             <nav>
                 <ul role="list" className="flex flex-col">
-                    {links.map(({ href, label }, i) => (
+                    {links.map(({ href, label, children }, i) => (
                         <li
                             key={label}
                             style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}
                         >
+                            {children ? (
+                                <>
+                                    {/* Acordeón: el botón abre la lista de sucursales */}
+                                    <button
+                                        type="button"
+                                        aria-expanded={expanded === label}
+                                        aria-controls={`submenu-${i}`}
+                                        onClick={() => setExpanded((v) => (v === label ? null : label))}
+                                        className="flex items-center gap-5 py-5 w-full text-left"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            className="text-[10px] font-black tabular-nums shrink-0"
+                                            style={{ color: '#14b8a6', minWidth: 20 }}
+                                        >
+                                            {String(i + 1).padStart(2, '0')}
+                                        </span>
+                                        <span
+                                            className="text-[1.85rem] font-black uppercase tracking-tight leading-none"
+                                            style={{ color: expanded === label ? '#14b8a6' : '#ffffff' }}
+                                        >
+                                            {label}
+                                        </span>
+                                        <svg
+                                            aria-hidden="true"
+                                            viewBox="0 0 24 24"
+                                            className={`ml-auto size-6 transition-transform ${expanded === label ? 'rotate-180' : ''}`}
+                                            fill="none"
+                                            stroke="#14b8a6"
+                                            strokeWidth={2}
+                                        >
+                                            <path d="M6 9l6 6 6-6" />
+                                        </svg>
+                                    </button>
+                                    {expanded === label && (
+                                        <ul id={`submenu-${i}`} role="list" className="flex flex-col pb-4 pl-10">
+                                            {children.map((child) => (
+                                                <li key={child.label}>
+                                                    <Link
+                                                        href={child.href}
+                                                        onClick={() => setOpen(false)}
+                                                        className="flex min-h-14 flex-col justify-center border-l-2 border-white/10 pl-4 hover:border-[#14b8a6]"
+                                                    >
+                                                        <span className="text-base font-bold text-white">{child.label}</span>
+                                                        <span className="text-xs text-slate-400">{child.detail} · {child.hours}</span>
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                            <li>
+                                                <Link
+                                                    href={href}
+                                                    onClick={() => setOpen(false)}
+                                                    className="flex min-h-12 items-center pl-[18px] text-xs font-black uppercase tracking-[0.2em] text-[#14b8a6]"
+                                                >
+                                                    {allLabel} →
+                                                </Link>
+                                            </li>
+                                        </ul>
+                                    )}
+                                </>
+                            ) : (
                             <Link
                                 href={href}
                                 onClick={() => {
@@ -142,6 +215,7 @@ export default function MobileNav({ links, locale }: MobileNavProps) {
                                     {label}
                                 </span>
                             </Link>
+                            )}
                         </li>
                     ))}
                 </ul>
