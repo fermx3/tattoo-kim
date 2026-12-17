@@ -4,7 +4,7 @@ import CTAButton from '@/components/ui/CTAButton';
 import { Link } from '@/i18n/navigation';
 import GoogleRatingBadge from '@/components/ui/GoogleRatingBadge';
 import type { CombinedGoogleRating } from '@/types';
-import blurPlaceholders from '@/lib/blur-placeholders.json';
+import { LOCATIONS } from '@/lib/constants';
 
 interface HeroSectionProps {
     googleRating: CombinedGoogleRating;
@@ -16,26 +16,23 @@ export default function HeroSection({ googleRating, profileUrl }: HeroSectionPro
     const locale = useLocale();
 
     return (
-        <section className="relative h-screen min-h-[600px] flex items-center overflow-hidden">
-            {/* Background image */}
+        // Fondo oscuro con el logo vectorial como marca de agua: nítido en cualquier
+        // pantalla (la imagen anterior, de 1024 px, se pixelaba al estirarse) y
+        // deja el título como primer elemento grande en pintarse.
+        <section className="relative isolate h-screen min-h-[600px] flex items-center overflow-hidden bg-[radial-gradient(circle_at_70%_25%,#16302d_0%,#121212_60%)] md:bg-[radial-gradient(circle_at_78%_45%,#16302d_0%,#121212_55%)]">
             <Image
-                src="/images/hero-brand.webp"
-                alt="Kim Tattoo Studio"
-                fill
-                className="object-cover object-right md:object-center scale-[1.02] opacity-90"
+                src="/images/logo-full-white.svg"
+                alt=""
+                aria-hidden="true"
+                width={1130}
+                height={850}
                 priority
-                sizes="100vw"
-                placeholder="blur"
-                blurDataURL={blurPlaceholders['/images/hero-brand.webp']}
+                className="pointer-events-none absolute -z-10 top-28 -right-24 w-[420px] opacity-[0.08] md:top-1/2 md:-right-10 md:w-[min(820px,60vw)] md:-translate-y-1/2"
             />
-            {/* Gradient overlays to handle the white/dark split and ensure text readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-[#121212]/90" />
-            <div className="absolute inset-0 bg-[#121212]/10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent" />
 
             {/* Content */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16 flex justify-end">
-                <div className="max-w-2xl text-right flex flex-col items-end">
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16">
+                <div className="max-w-2xl flex flex-col items-start">
                     {/* Studio label */}
                     <p className="text-[#14b8a6] font-black uppercase tracking-[0.35em] text-xs mb-6">
                         Kim Tattoo Studio
@@ -60,7 +57,7 @@ export default function HeroSection({ googleRating, profileUrl }: HeroSectionPro
                     </div>
 
                     {/* CTAs */}
-                    <div className="flex flex-col sm:flex-row gap-4 items-end">
+                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center">
                         <CTAButton
                             context="general"
                             variant="primary"
@@ -70,13 +67,23 @@ export default function HeroSection({ googleRating, profileUrl }: HeroSectionPro
                         />
                         <Link
                             href="/servicios/tatuajes"
-                            className="inline-block font-black uppercase tracking-widest transition-all px-12 py-5 text-sm bg-transparent text-white border-b-2 border-[#14b8a6] hover:text-[#14b8a6] rounded-none px-0 py-1"
+                            className="inline-block py-1 text-sm font-black uppercase tracking-widest text-white border-b-2 border-[#14b8a6] transition-colors hover:text-[#14b8a6]"
                         >
                             {t('hero_secondary_cta')}
                         </Link>
                     </div>
                 </div>
             </div>
+
+            {/* Las sucursales, como pie del hero (solo escritorio) */}
+            <ul className="absolute bottom-10 left-0 right-0 mx-auto hidden w-full max-w-7xl gap-7 px-6 text-[11px] font-black uppercase tracking-[0.25em] text-slate-500 md:flex lg:px-16">
+                {LOCATIONS.map((location, i) => (
+                    <li key={location.slug} className="flex gap-7">
+                        {i > 0 && <span aria-hidden="true">·</span>}
+                        {location.name}
+                    </li>
+                ))}
+            </ul>
 
             {/* Scroll indicator */}
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">

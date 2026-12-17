@@ -19,7 +19,6 @@ function collectImages() {
 
   // Hero and about images
   const staticImages = [
-    '/images/hero-brand.webp',
     '/images/about-artist.webp',
   ];
 
