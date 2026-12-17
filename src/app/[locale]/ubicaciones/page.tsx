@@ -45,7 +45,7 @@ export default async function LocationsIndexPage({ params }: Props) {
             <PageHero label={t('label')} title={t('index_title')} description={t('index_desc')} />
 
             {/* Atajos a cada sucursal */}
-            <nav aria-label={t('jump_label')} className="px-6 -mt-6 mb-20 flex flex-wrap justify-center gap-3">
+            <nav aria-label={t('jump_label')} className="relative z-10 px-6 -mt-6 mb-20 flex flex-wrap justify-center gap-3">
                 {LOCATIONS.map((location, index) => (
                     <a
                         key={location.slug}
