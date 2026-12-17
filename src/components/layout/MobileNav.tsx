@@ -50,7 +50,7 @@ export default function MobileNav({ links, locale, allLabel }: MobileNavProps) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden fixed flex items-center justify-center w-11 h-11 rounded-full"
+            className="lg:hidden fixed flex items-center justify-center w-11 h-11 rounded-full"
             style={{
                 // Matches header px-8 (32px) and h-20 center (80px / 2 - 22px = 18px)
                 top: 18,
@@ -235,7 +235,7 @@ export default function MobileNav({ links, locale, allLabel }: MobileNavProps) {
     return (
         <>
             {/* Spacer in header flow — keeps LanguageSwitcher from shifting right */}
-            <div className="md:hidden w-11 h-11 shrink-0" aria-hidden="true" />
+            <div className="lg:hidden w-11 h-11 shrink-0" aria-hidden="true" />
 
             {/* Toggle button rendered in portal so it's always above overlay */}
             {mounted && createPortal(toggleButton, document.body)}

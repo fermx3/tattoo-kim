@@ -19,16 +19,20 @@ export default function HeroSection({ googleRating, profileUrl }: HeroSectionPro
         // Fondo oscuro con el logo vectorial como marca de agua: nítido en cualquier
         // pantalla (la imagen anterior, de 1024 px, se pixelaba al estirarse) y
         // deja el título como primer elemento grande en pintarse.
-        <section className="relative isolate h-screen min-h-[600px] flex items-center overflow-hidden bg-[radial-gradient(circle_at_70%_25%,#16302d_0%,#121212_60%)] md:bg-[radial-gradient(circle_at_78%_45%,#16302d_0%,#121212_55%)]">
-            <Image
-                src="/images/logo-full-white.svg"
-                alt=""
-                aria-hidden="true"
-                width={1130}
-                height={850}
-                priority
-                className="pointer-events-none absolute -z-10 top-28 -right-24 w-[420px] opacity-[0.08] md:top-1/2 md:-right-10 md:w-[min(820px,60vw)] md:-translate-y-1/2"
-            />
+        // Sin overflow-hidden en la sección: recortaría el selector de sucursal del
+        // CTA. Solo la marca de agua se recorta, en su propio contenedor; z-10 deja
+        // el menú por encima de la sección siguiente cuando se sale del hero.
+        <section className="relative isolate z-10 h-screen min-h-[600px] flex items-center bg-[radial-gradient(circle_at_70%_25%,#16302d_0%,#121212_60%)] md:bg-[radial-gradient(circle_at_78%_45%,#16302d_0%,#121212_55%)]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                <Image
+                    src="/images/logo-full-white.svg"
+                    alt=""
+                    width={1130}
+                    height={850}
+                    priority
+                    className="absolute top-28 -right-24 w-[420px] opacity-[0.08] md:top-1/2 md:-right-10 md:w-[min(820px,60vw)] md:-translate-y-1/2"
+                />
+            </div>
 
             {/* Content */}
             <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16">

@@ -372,7 +372,7 @@ WhatsApp is the **only** lead capture mechanism. No forms, no email capture, no 
 - **Build command:** `next build` (static export where possible).
 - **Environment variables:** Minimal — only if analytics or feature flags are needed later.
 - **Preview deployments:** Every PR gets a preview URL for review.
-- **Production branch:** `main`.
+- **Production branch:** `master`.
 - **Build checks:**
   - TypeScript strict mode (no errors).
   - ESLint (no warnings).
@@ -407,7 +407,7 @@ WhatsApp is the **only** lead capture mechanism. No forms, no email capture, no 
 
 - Conventional commits: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`.
 - Branch naming: `feat/feature-name`, `fix/bug-name`.
-- PR required for all changes to `main`.
+- PR required for all changes to `master`.
 
 ---
 

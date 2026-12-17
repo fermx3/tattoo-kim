@@ -182,7 +182,7 @@
 - [x] **11.2** Configure custom domain `www.tattookim.com.mx` in Vercel ✅ domain active
 - [x] **11.3** Set up DNS records (CNAME or Vercel nameservers) ✅ resolves correctly
 - [x] **11.4** Verify SSL certificate is active ✅ Let's Encrypt, CN=www.tattookim.com.mx
-- [x] **11.5** Deploy to production from `main` branch ✅ master branch live
+- [x] **11.5** Deploy to production from `master` branch ✅
 - [x] **11.6** Verify sitemap.xml accessible at `www.tattookim.com.mx/sitemap.xml` ✅ all ES/EN routes
 - [x] **11.7** Verify robots.txt accessible at `www.tattookim.com.mx/robots.txt` ✅ Allow: /, Sitemap referenced
 - [~] **11.8** ~~Submit sitemap to Google Search Console~~ — deferred post-launch
@@ -230,3 +230,9 @@ These are not part of MVP but documented for future reference:
 - [ ] Add more blog content on a regular schedule
 - [ ] Consider Instagram feed embed (only if performance impact is minimal)
 - [ ] Monitor Core Web Vitals in Search Console
+- [ ] **Efecto en la marca de agua del hero (opcional, solo si sigue en tendencia).** Investigado 2026-12-17:
+  - La tendencia 2026 es la contención: movimiento sutil y solo CSS; el scroll-jacking y el parallax con librerías JS van de salida.
+  - Candidato: deriva lenta del logo (`translateY` de unos px + bajar `opacity`) atada al scroll con `animation-timeline: scroll()`. Corre en el compositor, cero JS y no toca el LCP (el logo sigue con `priority`, sin lazy-load).
+  - Soporte: Chrome/Edge 115+, Safari 26 y Firefox 159 (dic-2026, según reportes). Safari iOS no está confirmado (WebKit bug 222295). Envolver en `@supports (animation-timeline: scroll())` para que sin soporte quede estático como hoy.
+  - Obligatorio: desactivarlo con `prefers-reduced-motion: reduce`. Animar solo `transform`/`opacity` para no afectar el CLS ni el presupuesto de Lighthouse.
+  - Antes de implementarlo, revisar si sigue vigente y verificar el soporte en iPhone real.

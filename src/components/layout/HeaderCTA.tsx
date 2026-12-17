@@ -23,7 +23,7 @@ export default function HeaderCTA({ locale }: { locale: 'es' | 'en' }): React.JS
                 target="_blank"
                 rel="noopener noreferrer"
                 data-conversion="whatsapp"
-                className={`hidden md:block ${TRIGGER}`}
+                className={`hidden lg:block ${TRIGGER}`}
             >
                 WhatsApp {studio.name}
             </a>
@@ -32,7 +32,7 @@ export default function HeaderCTA({ locale }: { locale: 'es' | 'en' }): React.JS
 
     return (
         <WhatsAppLocationPicker
-            className="relative hidden md:block"
+            className="relative hidden lg:block"
             triggerClassName={`inline-block ${TRIGGER}`}
             locale={locale}
             placement="bottom-end"

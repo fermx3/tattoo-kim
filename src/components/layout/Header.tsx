@@ -64,7 +64,7 @@ export default function Header({ locale }: HeaderProps) {
                 </HomeLink>
 
                 {/* Desktop nav */}
-                <div className="hidden md:flex items-center gap-10">
+                <div className="hidden lg:flex items-center gap-10">
                     {resolvedLinks.map(({ href, label, children }, i) => {
                         if (i === 0 && typeof href === 'string') {
                             return (
