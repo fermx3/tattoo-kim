@@ -52,7 +52,8 @@
         "locations_view": "Ver sucursal",
         "locations_desc": "Tres estudios entre Playa del Carmen y Cancún. Elige uno para ver fotos, horarios y cómo llegar.",
         "locations_view_aria": "Ver sucursal {location}",
-        "locations_whatsapp_aria": "Escribir por WhatsApp a {location}"
+        "locations_whatsapp_aria": "Escribir por WhatsApp a {location}",
+        "hero_locations_aria": "Nuestras sucursales"
     },
     "common": {
         "whatsapp_cta": "Agenda tu Cita",

@@ -75,15 +75,26 @@ export default function HeroSection({ googleRating, profileUrl }: HeroSectionPro
                 </div>
             </div>
 
-            {/* Las sucursales, como pie del hero (solo escritorio) */}
-            <ul className="absolute bottom-10 left-0 right-0 mx-auto hidden w-full max-w-7xl gap-7 px-6 text-[11px] font-black uppercase tracking-[0.25em] text-slate-500 md:flex lg:px-16">
-                {LOCATIONS.map((location, i) => (
-                    <li key={location.slug} className="flex gap-7">
-                        {i > 0 && <span aria-hidden="true">·</span>}
-                        {location.name}
-                    </li>
-                ))}
-            </ul>
+            {/* Las sucursales, como pie del hero (solo escritorio): cada una lleva a su landing */}
+            <nav
+                aria-label={t('hero_locations_aria')}
+                className="absolute bottom-8 left-0 right-0 mx-auto hidden w-full max-w-7xl px-6 md:block lg:px-16"
+            >
+                <ul className="flex items-center gap-4 text-[11px] font-black uppercase tracking-[0.25em] text-slate-400">
+                    {LOCATIONS.map((location, i) => (
+                        <li key={location.slug} className="flex items-center gap-4">
+                            {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+                            <Link
+                                href={{ pathname: '/ubicaciones/[slug]', params: { slug: location.slug } }}
+                                className="inline-flex min-h-11 items-center gap-2 border-b border-transparent transition-colors hover:border-[#14b8a6] hover:text-[#14b8a6] focus-visible:text-[#14b8a6]"
+                            >
+                                {location.name}
+                                <span aria-hidden="true" className="text-[#14b8a6]">→</span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
 
             {/* Scroll indicator */}
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">

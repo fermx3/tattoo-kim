@@ -52,7 +52,8 @@
         "locations_view": "View studio",
         "locations_desc": "Three studios across Playa del Carmen and Cancún. Pick one to see photos, hours and directions.",
         "locations_view_aria": "View {location} studio",
-        "locations_whatsapp_aria": "Message {location} on WhatsApp"
+        "locations_whatsapp_aria": "Message {location} on WhatsApp",
+        "hero_locations_aria": "Our studios"
     },
     "common": {
         "whatsapp_cta": "Book Your Appointment",
