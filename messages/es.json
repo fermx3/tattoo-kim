@@ -30,8 +30,7 @@
         "about_stat1_label": "Años de experiencia",
         "about_stat2_value": "2K+",
         "about_stat2_label": "Clientes satisfechos",
-        "about_stat3_value": "2",
-        "about_stat3_label": "Estudios en Q. Roo",
+        "about_stat3_label": "{count, plural, one {Estudio} other {Estudios}} en Q. Roo",
         "locations_label": "Ubicaciones",
         "locations_title": "Encuéntranos",
         "locations_hours_weekdays": "Lun – Dom",
@@ -50,7 +49,10 @@
         "portfolio_label": "Nuestro Trabajo",
         "portfolio_title": "Portfolio de Tatuajes",
         "portfolio_view_artists": "Ver todos los artistas",
-        "locations_view": "Ver sucursal"
+        "locations_view": "Ver sucursal",
+        "locations_desc": "Tres estudios entre Playa del Carmen y Cancún. Elige uno para ver fotos, horarios y cómo llegar.",
+        "locations_view_aria": "Ver sucursal {location}",
+        "locations_whatsapp_aria": "Escribir por WhatsApp a {location}"
     },
     "common": {
         "whatsapp_cta": "Agenda tu Cita",
@@ -167,7 +169,12 @@
         "artists_appointment_note": "Todos nuestros artistas pueden atenderte en esta sucursal, solo con cita previa. Agenda por WhatsApp antes de venir.",
         "index_title": "Nuestras Sucursales",
         "index_desc": "Visítanos en cualquiera de nuestros estudios en Playa del Carmen y Cancún.",
-        "reviews_title": "Lo que Dicen de {location}"
+        "reviews_title": "Lo que Dicen de {location}",
+        "jump_label": "Ir a una sucursal",
+        "directions": "Cómo llegar",
+        "unsure_title": "¿No sabes cuál te queda mejor?",
+        "unsure_desc": "Escríbenos y te recomendamos el estudio y el artista para tu idea.",
+        "unsure_cta": "Escribir por WhatsApp"
     },
     "contact": {
         "label": "Contacto",

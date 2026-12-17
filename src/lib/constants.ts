@@ -27,6 +27,7 @@ export const LOCATIONS: StudioLocation[] = [
         city: 'Playa del Carmen',
         code: '5TA',
         address: '5ta Avenida entre Calle 10 y Calle 12, Gonzalo Guerrero, 77710 Playa del Carmen, Q.R.',
+        shortAddress: '5ta Av. entre Calle 10 y 12',
         phone: WHATSAPP_NUMBERS['5ta-avenida'],
         phoneDisplay: '+52 984 312 8833',
         mapUrl: 'https://maps.app.goo.gl/LSvTqZ1tw3W734Hq9',
@@ -44,6 +45,16 @@ export const LOCATIONS: StudioLocation[] = [
             googleAdsId: 'AW-11239670548',
             metaPixelId: '300266659048557',
         },
+        facade: {
+            alt: {
+                es: 'Fachada de Tattoo Kim sobre la 5ta Avenida',
+                en: 'Tattoo Kim storefront on 5ta Avenida',
+            },
+            // Acercada: el letrero queda en el tercio superior, fuera del texto de la tarjeta.
+            portrait: { src: '/images/studio/5ta-avenida-fachada.webp', width: 1200, height: 1600, position: 'object-center', zoom: 'scale-[1.35] origin-[50%_76%]' },
+            landscape: { src: '/images/studio/5ta-avenida-fachada.webp', width: 1200, height: 1600, position: 'object-[50%_42%]' },
+            daylight: true,
+        },
     },
     {
         slug: 'playa-del-carmen',
@@ -51,6 +62,8 @@ export const LOCATIONS: StudioLocation[] = [
         city: 'Playa del Carmen',
         code: 'PDC',
         address: 'Av 30 Esquina Calle 72, Colonia Gonzalo Guerrero, Playa del Carmen, Q.R.',
+        shortAddress: 'Av. 30 esquina Calle 72',
+        // Sin foto de fachada todavía: las tarjetas usan el logo de respaldo.
         phone: WHATSAPP_NUMBERS['playa-del-carmen'],
         phoneDisplay: '+52 984 280 9885',
         mapUrl: 'https://maps.app.goo.gl/Mc34X7TrCtGYE5Cv7',
@@ -70,6 +83,7 @@ export const LOCATIONS: StudioLocation[] = [
         city: 'Cancún',
         code: 'CUN',
         address: 'Av. Tulúm 232, SMZ 4, 77500 Cancún, Q.R.',
+        shortAddress: 'Av. Tulum 232, SM 4',
         phone: WHATSAPP_NUMBERS.cancun,
         phoneDisplay: '+52 984 144 7501',
         mapUrl: 'https://maps.app.goo.gl/doM4jcHPGE7zWTK77',
@@ -81,6 +95,14 @@ export const LOCATIONS: StudioLocation[] = [
         coords: {
             lat: 21.1511342,
             lng: -86.8244528,
+        },
+        facade: {
+            alt: {
+                es: 'Fachada de Tattoo Kim Cancún de noche',
+                en: 'Tattoo Kim Cancún storefront at night',
+            },
+            portrait: { src: '/images/studio/cancun-exterior-1.webp', width: 1200, height: 1600, position: 'object-[50%_35%]' },
+            landscape: { src: '/images/studio/cancun-exterior-2.webp', width: 1200, height: 900, position: 'object-center' },
         },
     },
 ];
