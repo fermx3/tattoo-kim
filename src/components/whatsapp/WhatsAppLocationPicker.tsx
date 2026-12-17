@@ -76,6 +76,12 @@ export default function WhatsAppLocationPicker({
                                 rel="noopener noreferrer"
                                 className="flex flex-col px-5 py-3 hover:bg-white/5 transition-colors"
                             >
+                                {/* Ciudad como contexto solo cuando el nombre no la dice ya (p. ej. "5ta Avenida"). */}
+                                {location.city !== location.name && (
+                                    <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-slate-500">
+                                        {location.city}
+                                    </span>
+                                )}
                                 <span className="text-sm font-black tracking-tight normal-case text-white">
                                     {location.name}
                                 </span>
