@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import CTAButton from '@/components/ui/CTAButton';
+import { LOCATIONS } from '@/lib/constants';
 import blurPlaceholders from '@/lib/blur-placeholders.json';
 
 interface StatProps {
@@ -52,7 +53,8 @@ export default function AboutSection({ googleScore }: AboutSectionProps) {
                         <div className="flex flex-wrap gap-8 mb-12">
                             <Stat value={t('about_stat1_value')} label={t('about_stat1_label')} />
                             <Stat value={t('about_stat2_value')} label={t('about_stat2_label')} />
-                            <Stat value={t('about_stat3_value')} label={t('about_stat3_label')} />
+                            {/* Se cuenta de LOCATIONS: al abrir una sucursal se actualiza solo */}
+                            <Stat value={String(LOCATIONS.length)} label={t('about_stat3_label', { count: LOCATIONS.length })} />
                             {googleScore && (
                                 <Stat value={`${googleScore}★`} label={t('about_stat4_label')} />
                             )}

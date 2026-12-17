@@ -30,8 +30,7 @@
         "about_stat1_label": "Years of experience",
         "about_stat2_value": "2K+",
         "about_stat2_label": "Happy clients",
-        "about_stat3_value": "2",
-        "about_stat3_label": "Studios in Q. Roo",
+        "about_stat3_label": "{count, plural, one {Studio} other {Studios}} in Q. Roo",
         "locations_label": "Locations",
         "locations_title": "Find Us",
         "locations_hours_weekdays": "Mon – Sun",
@@ -50,7 +49,10 @@
         "portfolio_label": "Our Work",
         "portfolio_title": "Tattoo Portfolio",
         "portfolio_view_artists": "View all artists",
-        "locations_view": "View studio"
+        "locations_view": "View studio",
+        "locations_desc": "Three studios across Playa del Carmen and Cancún. Pick one to see photos, hours and directions.",
+        "locations_view_aria": "View {location} studio",
+        "locations_whatsapp_aria": "Message {location} on WhatsApp"
     },
     "common": {
         "whatsapp_cta": "Book Your Appointment",
@@ -167,7 +169,12 @@
         "artists_appointment_note": "All our artists can see you at this studio, by appointment only. Book via WhatsApp before coming in.",
         "index_title": "Our Studios",
         "index_desc": "Visit us at any of our studios in Playa del Carmen and Cancún.",
-        "reviews_title": "What Clients Say About {location}"
+        "reviews_title": "What Clients Say About {location}",
+        "jump_label": "Jump to a studio",
+        "directions": "Get directions",
+        "unsure_title": "Not sure which studio fits you?",
+        "unsure_desc": "Message us and we'll recommend the right studio and artist for your idea.",
+        "unsure_cta": "Message us on WhatsApp"
     },
     "contact": {
         "label": "Contact",

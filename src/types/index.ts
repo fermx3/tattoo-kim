@@ -69,6 +69,8 @@ export interface StudioLocation {
   /** Abreviatura para badges (ej. "PDC", "CUN"). */
   code: string;
   address: string;
+  /** Dirección corta para tarjetas (ej. "Av. 30 esquina Calle 72"). */
+  shortAddress: string;
   /** Número en formato wa.me / tel: (solo dígitos, con lada de país). */
   phone: string;
   /** Número formateado para mostrar (ej. "+52 984 280 9885"). */
@@ -90,4 +92,30 @@ export interface StudioLocation {
     /** Meta (Facebook) Pixel, solo dígitos. */
     metaPixelId?: string;
   };
+  /** Foto de la fachada. Sin ella, las tarjetas muestran el logo como respaldo. */
+  facade?: StudioFacade;
+}
+
+export interface FacadeImage {
+  /** Ruta en /public. */
+  src: string;
+  width: number;
+  height: number;
+  /** Clase de Tailwind `object-[x_y]` que centra el recorte en el letrero. */
+  position: string;
+  /**
+   * Acercamiento opcional (clases `scale-*` + `origin-*`) para cuando la foto
+   * ya tiene la proporción de la tarjeta y `position` no basta para subir el letrero.
+   */
+  zoom?: string;
+}
+
+export interface StudioFacade {
+  alt: Record<Locale, string>;
+  /** Vertical: tarjetas póster del home. */
+  portrait: FacadeImage;
+  /** Horizontal: filas de /ubicaciones. Si falta, se recorta la vertical. */
+  landscape?: FacadeImage;
+  /** Foto de día: se oscurece para que combine con las nocturnas. */
+  daylight?: boolean;
 }
