@@ -52,6 +52,7 @@ export default function WhatsAppButton({
                 href={buildWhatsAppUrl(location, context, locale)}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-conversion="whatsapp"
                 aria-label={ariaLabel}
                 className={`${FLOATING_POSITION} ${FLOATING_SHAPE}`}
             >
@@ -80,6 +81,7 @@ export default function WhatsAppButton({
             href={buildWhatsAppUrl(location, context, locale)}
             target="_blank"
             rel="noopener noreferrer"
+            data-conversion="whatsapp"
             className={INLINE_CLASSES}
         >
             <WhatsAppIcon className="size-4 fill-white" />

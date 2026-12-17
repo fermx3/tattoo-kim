@@ -15,6 +15,12 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/tattoo_kim/';
 // ─── Site ────────────────────────────────────────────────────────────────────
 export const SITE_NAME = 'Tattoo Kim';
 export const SITE_URL = 'https://www.tattookim.com.mx';
+/**
+ * Conversión de la cuenta global de Google Ads (AW-18008991723), formato
+ * "AW-…/etiqueta". Pendiente: el estudio la manda. Sin ella solo se registran
+ * las conversiones de la sucursal.
+ */
+export const GLOBAL_ADS_CONVERSION: string | undefined = undefined;
 export const DEFAULT_LOCALE = 'es';
 
 // ─── Locations ───────────────────────────────────────────────────────────────
@@ -39,6 +45,17 @@ export const LOCATIONS: StudioLocation[] = [
         coords: {
             lat: 20.6274788,
             lng: -87.0716589,
+        },
+        landing: {
+            headline: {
+                es: 'Estudio de tatuajes y piercings en la 5ta Avenida',
+                en: 'Tattoo & piercing studio on 5th Avenue',
+            },
+            seoTitle: {
+                es: 'Tatuajes y Piercings en 5ta Avenida, Playa del Carmen | Tattoo Kim',
+                en: 'Tattoo & Piercing Shop on 5th Avenue, Playa del Carmen | Tattoo Kim',
+            },
+            place: { es: 'la 5ta Avenida de Playa del Carmen', en: '5th Avenue, Playa del Carmen' },
         },
         // Doc del cliente "PIXELES KIM 5TA" (confirmado 2026-12-15).
         tracking: {
@@ -76,6 +93,17 @@ export const LOCATIONS: StudioLocation[] = [
             lat: 20.6460009,
             lng: -87.0649157,
         },
+        landing: {
+            headline: {
+                es: 'Estudio de tatuajes y piercings en Playa del Carmen',
+                en: 'Tattoo & piercing studio in Playa del Carmen',
+            },
+            seoTitle: {
+                es: 'Tatuajes y Piercings en Av. 30, Playa del Carmen | Tattoo Kim',
+                en: 'Tattoo & Piercing Shop on Av. 30, Playa del Carmen | Tattoo Kim',
+            },
+            place: { es: 'la Av. 30 de Playa del Carmen', en: 'Av. 30, Playa del Carmen' },
+        },
     },
     {
         slug: 'cancun',
@@ -95,6 +123,17 @@ export const LOCATIONS: StudioLocation[] = [
         coords: {
             lat: 21.1511342,
             lng: -86.8244528,
+        },
+        landing: {
+            headline: {
+                es: 'Estudio de tatuajes y piercings en Cancún',
+                en: 'Tattoo & piercing studio in Cancún',
+            },
+            seoTitle: {
+                es: 'Tatuajes y Piercings en Cancún, Av. Tulum | Tattoo Kim',
+                en: 'Tattoo & Piercing Shop in Cancún, Av. Tulum | Tattoo Kim',
+            },
+            place: { es: 'la Av. Tulum de Cancún', en: 'Av. Tulum, Cancún' },
         },
         facade: {
             alt: {

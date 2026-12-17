@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { LOCATIONS, INSTAGRAM_URL } from '@/lib/constants';
+import { INSTAGRAM_URL } from '@/lib/constants';
+import FooterLocations from './FooterLocations';
 
 interface FooterProps {
     locale: 'es' | 'en';
@@ -10,17 +11,11 @@ const content = {
     es: {
         tagline:
             'Más que un estudio, una experiencia artística dedicada a la expresión personal y la excelencia técnica.',
-        schedule: 'Horario',
-        location: 'Ubicaciones',
-        allWeek: 'Lun – Dom:',
         rights: '© 2025 Kim Tattoo Studio. Todos los derechos reservados.',
     },
     en: {
         tagline:
             'More than a studio, an artistic experience dedicated to personal expression and technical excellence.',
-        schedule: 'Hours',
-        location: 'Locations',
-        allWeek: 'Mon – Sun:',
         rights: '© 2025 Kim Tattoo Studio. All rights reserved.',
     },
 };
@@ -52,38 +47,8 @@ export default function Footer({ locale }: FooterProps) {
                         </p>
                     </div>
 
-                    {/* Schedule */}
-                    <div>
-                        <h3 className="text-white font-black mb-6 uppercase tracking-[0.2em] text-[10px]">
-                            {t.schedule}
-                        </h3>
-                        <ul className="text-slate-500 font-light text-sm space-y-4">
-                            {/* Hoy todas abren igual de lunes a domingo; si alguna cambia por día, desglosar aquí. */}
-                            {LOCATIONS.map((location) => (
-                                <li key={location.slug}>
-                                    <p className="text-white font-medium mb-1">{location.name}</p>
-                                    {t.allWeek} {location.hours.weekdays}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Locations */}
-                    <div>
-                        <h3 className="text-white font-black mb-6 uppercase tracking-[0.2em] text-[10px]">
-                            {t.location}
-                        </h3>
-                        <ul className="text-slate-500 font-light text-sm space-y-4">
-                            {LOCATIONS.map((location) => (
-                                <li key={location.slug}>
-                                    <p className="text-white font-medium mb-1">{location.name}</p>
-                                    <a href={`tel:${location.phone}`} className="hover:text-[#14b8a6] transition-colors">
-                                        {location.phoneDisplay}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                    {/* Horario y sucursales: en una landing, solo los de esa sucursal */}
+                    <FooterLocations locale={locale} />
                 </div>
 
                 {/* Bottom bar */}

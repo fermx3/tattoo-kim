@@ -12,6 +12,14 @@ interface LocationFacadeProps {
     /** Clases del logo de respaldo (tamaño y posición). */
     fallbackClassName?: string;
     priority?: boolean;
+    /** Calidad de next/image; 50 para fondos bajo un velo oscuro. */
+    quality?: 50 | 75;
+    /**
+     * Aplica el ajuste de tono de la foto (filtros CSS). Desactívalo en fondos
+     * grandes bajo un velo oscuro: el velo ya oscurece y los filtros encarecen
+     * el pintado de toda la imagen (pesaba en el Lighthouse de la landing).
+     */
+    toned?: boolean;
 }
 
 /**
@@ -26,6 +34,8 @@ export default function LocationFacade({
     imageClassName = '',
     fallbackClassName = 'w-1/2',
     priority = false,
+    quality = 75,
+    toned = true,
 }: LocationFacadeProps): React.JSX.Element {
     const facade = location.facade;
 
@@ -44,7 +54,7 @@ export default function LocationFacade({
     }
 
     const image = orientation === 'landscape' ? (facade.landscape ?? facade.portrait) : facade.portrait;
-    const tone = facade.daylight ? 'brightness-[.7] contrast-[1.1] saturate-[.9]' : 'brightness-90';
+    const tone = !toned ? '' : facade.daylight ? 'brightness-[.7] contrast-[1.1] saturate-[.9]' : 'brightness-90';
 
     const img = (
         <Image
@@ -53,6 +63,7 @@ export default function LocationFacade({
             fill
             sizes={sizes}
             priority={priority}
+            quality={quality}
             className={`object-cover ${image.position} ${tone} ${imageClassName}`}
         />
     );

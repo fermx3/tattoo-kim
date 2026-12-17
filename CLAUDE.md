@@ -272,7 +272,7 @@ UI strings live in `messages/es.json` and `messages/en.json`. Structure:
 5. **Self-hosted fonts.** WOFF2 only. Preloaded. Max 2 font families, 3 weights total.
 6. **Image optimization.** `next/image` with WebP, responsive `srcSet`, lazy loading below fold.
 7. **No external scripts.** No analytics on initial load. If analytics needed later, use Vercel Analytics (lightweight) or defer to `afterInteractive`.
-   Exception: ad pixels requested by the client. The global Google Ads tag lives in `src/app/[locale]/layout.tsx`; per-location pixels (`LOCATIONS[].tracking`) load only on that location's page via `LocationPixels` (Google `afterInteractive`, Meta `lazyOnload`).
+   Exception: ad pixels requested by the client. The global Google Ads tag lives in `src/app/[locale]/layout.tsx`; per-location pixels (`LOCATIONS[].tracking`) load only on that location's page via `LocationPixels` (Google `afterInteractive`, Meta `lazyOnload` — `afterInteractive` failed the Lighthouse budget). On those pages `ConversionTracker` fires a Google Ads `conversion` (location + global `GLOBAL_ADS_CONVERSION`, when set) and a Meta `Contact` on every click of a link with `data-conversion`.
 8. **Bundle analysis.** Run `@next/bundle-analyzer` before each release to catch bloat.
 
 ---
@@ -358,7 +358,7 @@ WhatsApp is the **only** lead capture mechanism. No forms, no email capture, no 
    - Piercing appointment (from piercing service page).
    - Artist-specific (from artist pages).
 3. **Phone numbers** per location stored in `src/lib/constants.ts`.
-4. **WhatsApp floating button:** Visible on all pages (bottom-right corner), fixed position. On a location page it links straight to that location's number; everywhere else it opens a location picker (`WhatsAppLocationPicker`, native `<details>`). The only JS is `PickerDismiss`, mounted once in the locale layout: it closes any open picker on an outside click, on choosing an option, or with Escape. Pickers inside an `overflow-hidden` section must open away from the clipped edge (e.g. `menuPlacement="top-center"` in `FinalCTASection`).
+4. **WhatsApp floating button:** Visible on all pages (bottom-right corner), fixed position. On a location landing it links straight to that location's number (desktop) and is replaced by `MobileContactBar` on mobile; the header CTA and footer also show only that location (`useCurrentStudio`). Everywhere else it opens a location picker (`WhatsAppLocationPicker`, native `<details>`). The only JS is `PickerDismiss`, mounted once in the locale layout: it closes any open picker on an outside click, on choosing an option, or with Escape. Pickers inside an `overflow-hidden` section must open away from the clipped edge (e.g. `menuPlacement="top-center"` in `FinalCTASection`).
 5. **Generic CTAs never assume a location:** any WhatsApp button that is not tied to a location (header, hero, service pages, blog) uses the picker. Only buttons inside a location context link directly.
 6. **CTA buttons** throughout the site: hero section, service pages, artist pages, blog post footers, contact page.
 7. **Tracking (optional, deferred):** UTM parameters in WhatsApp pre-filled text to understand traffic source.
