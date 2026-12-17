@@ -30,6 +30,8 @@ export default function LocationHero({ location, locale, rating }: LocationHeroP
                     orientation="landscape"
                     sizes="100vw"
                     priority
+                    quality={50}
+                    toned={false}
                     fallbackClassName="w-1/3 max-w-xs -translate-y-1/3 md:translate-x-1/2 md:translate-y-0"
                 />
                 <div
