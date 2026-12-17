@@ -182,7 +182,7 @@
 - [x] **11.2** Configure custom domain `www.tattookim.com.mx` in Vercel ✅ domain active
 - [x] **11.3** Set up DNS records (CNAME or Vercel nameservers) ✅ resolves correctly
 - [x] **11.4** Verify SSL certificate is active ✅ Let's Encrypt, CN=www.tattookim.com.mx
-- [x] **11.5** Deploy to production from `main` branch ✅ master branch live
+- [x] **11.5** Deploy to production from `master` branch ✅
 - [x] **11.6** Verify sitemap.xml accessible at `www.tattookim.com.mx/sitemap.xml` ✅ all ES/EN routes
 - [x] **11.7** Verify robots.txt accessible at `www.tattookim.com.mx/robots.txt` ✅ Allow: /, Sitemap referenced
 - [~] **11.8** ~~Submit sitemap to Google Search Console~~ — deferred post-launch
